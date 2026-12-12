@@ -777,3 +777,9 @@ main > .page-intro:last-child { border-bottom: 4px solid var(--accent); }
   .platform-logos svg { width: 28px; height: 28px; flex: none; }
   .platform-logos span { text-align: left; }
 }
+
+/* Get found colourway (Dec 2026 brand rule): one design system, two accents.
+   Sunflower = Create + Publish (default). CiteKind mint = Get found (SEO, AI visibility, CiteKind).
+   Only the three accent tokens change; text on the accent stays ink. */
+.theme-found { --accent: #37d6a6; --accent-strong: #37d6a6; --accent-text: #0e7a5c; }
+.section-dark.theme-found, .section-dark .theme-found, .hero .theme-found { --accent-text: var(--accent); }
