@@ -1,19 +1,25 @@
-name: tmp check e2e
+name: tmp feed inspect
 on: push
 jobs:
-  e2e:
+  inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Call both checks on the PR 117 preview
+      - uses: actions/checkout@v4
+      - run: npm ci --silent
+      - name: Dokkcast raw feed
         run: |
-          B=https://deploy-preview-117--peaceful-torrone-22f39e.netlify.app
-          O="Origin: $B"
-          echo "== AI check"; curl -s -X POST $B/api/ai-check -H 'content-type: application/json' -H "$O" -d '{"url":"mbmspodcaststudio.com"}' > aic.json; head -c 400 aic.json; echo
-          echo "== AI check SSRF"; curl -s -X POST $B/api/ai-check -H 'content-type: application/json' -H "$O" -d '{"url":"http://169.254.169.254/"}'; echo
-          echo "== AI report"; node -e 'const r=require("./aic.json");process.stdout.write(JSON.stringify({name:"Test Run",email:"delivered@resend.dev",company:"MBMS test",hp:"",ready:r,self:null}))' > rep.json
-          curl -s -X POST $B/api/ai-check/report -H 'content-type: application/json' -H "$O" --data @rep.json; echo
-          S=$(( $(date +%s%3N) - 10000 ))
-          for U in "https://podcasts.apple.com/gb/podcast/the-rest-is-history/id1537788786" "https://feeds.npr.org/510289/podcast.xml"; do
-            echo "== Podcast check $U"
-            curl -s -X POST $B/api/podcast-check -H 'content-type: application/json' -H "$O" -d "{\"url\":\"$U\",\"goal\":\"audience\",\"email\":\"delivered@resend.dev\",\"consent\":true,\"follow_up\":false,\"started\":$S}" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log(j.ok,j.message||"",j.business,j.score,j.emailed,(j.checks||[]).map(c=>c.id+"="+c.status).join(" "));console.log(j.audit&&j.audit.summary)}catch(e){console.log(s.slice(0,400))}})'
-          done
+          curl -s "https://itunes.apple.com/search?term=dokkcast&entity=podcast&country=gb" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s).results;r.forEach(x=>console.log(x.collectionId,x.collectionName,x.feedUrl,x.genres));})'
+          F=$(curl -s "https://itunes.apple.com/search?term=dokkcast&entity=podcast&country=gb" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).results[0].feedUrl))')
+          curl -sL "$F" -o feed.xml; wc -c feed.xml
+          echo "== channel head (before first item)"; node -e 'const x=require("fs").readFileSync("feed.xml","utf8");const i=x.search(/<item[\s>]/i);console.log(x.slice(0,i).replace(/<description>[\s\S]*?<\/description>/,"<description>…</description>").replace(/<itunes:summary>[\s\S]*?<\/itunes:summary>/,"<itunes:summary>…</itunes:summary>").slice(0,4000));console.log("== after last item");console.log(x.slice(x.lastIndexOf("</item>")).slice(0,1500));'
+          echo "== tag counts"; for t in "itunes:category" "<category" "podcast:transcript" "podcast:chapters" "<item" "itunes:duration"; do echo "$t $(grep -o "$t" feed.xml | wc -l)"; done
+          echo "== first item tag names"; node -e 'const x=require("fs").readFileSync("feed.xml","utf8");const m=x.match(/<item[\s>][\s\S]*?<\/item>/i)[0];console.log([...new Set([...m.matchAll(/<([a-zA-Z:]+)[\s>\/]/g)].map(a=>a[1]))].join(" "))'
+          echo "== titles"; node --input-type=module -e 'import fs from "fs"; import {parseRss} from "./netlify/lib/show.mjs"; const s=parseRss(fs.readFileSync("feed.xml","utf8")); console.log("cats",s.categories); s.episodes.forEach(e=>console.log(e.title.length, e.date, e.durationSec, e.descriptionWords, e.title));'
+      - name: Other shows through the parser
+        run: |
+          cat > t.mjs <<'JS'
+          import { readShow } from './netlify/lib/show.mjs';
+          import { scoreShow } from './netlify/lib/podcast-rules.mjs';
+          for (const l of process.argv.slice(2)) { try { const s = await readShow(l); const r = scoreShow(s, {}); console.log('OK', s.title, 'cats', JSON.stringify(s.categories), r.score, r.checks.map(c=>c.id+'='+c.status).join(' ')); } catch (e) { console.log('FAIL', l, e.message); } }
+          JS
+          node t.mjs https://podcasts.apple.com/gb/podcast/the-rest-is-history/id1537788786 https://feeds.npr.org/510289/podcast.xml https://feeds.megaphone.fm/GLT1412515089 https://podcasts.apple.com/gb/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644 https://feeds.simplecast.com/54nAGcIl
