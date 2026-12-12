@@ -5,21 +5,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: claude/podcast-check-fixes }
       - run: npm ci --silent
-      - name: Dokkcast raw feed
+      - name: Megaphone encoding
         run: |
-          curl -s "https://itunes.apple.com/search?term=dokkcast&entity=podcast&country=gb" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s).results;r.forEach(x=>console.log(x.collectionId,x.collectionName,x.feedUrl,x.genres));})'
-          F=$(curl -s "https://itunes.apple.com/search?term=dokkcast&entity=podcast&country=gb" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).results[0].feedUrl))')
-          curl -sL "$F" -o feed.xml; wc -c feed.xml
-          echo "== channel head (before first item)"; node -e 'const x=require("fs").readFileSync("feed.xml","utf8");const i=x.search(/<item[\s>]/i);console.log(x.slice(0,i).replace(/<description>[\s\S]*?<\/description>/,"<description>…</description>").replace(/<itunes:summary>[\s\S]*?<\/itunes:summary>/,"<itunes:summary>…</itunes:summary>").slice(0,4000));console.log("== after last item");console.log(x.slice(x.lastIndexOf("</item>")).slice(0,1500));'
-          echo "== tag counts"; for t in "itunes:category" "<category" "podcast:transcript" "podcast:chapters" "<item" "itunes:duration"; do echo "$t $(grep -o "$t" feed.xml | wc -l)"; done
-          echo "== first item tag names"; node -e 'const x=require("fs").readFileSync("feed.xml","utf8");const m=x.match(/<item[\s>][\s\S]*?<\/item>/i)[0];console.log([...new Set([...m.matchAll(/<([a-zA-Z:]+)[\s>\/]/g)].map(a=>a[1]))].join(" "))'
-          echo "== titles"; node --input-type=module -e 'import fs from "fs"; import {parseRss} from "./netlify/lib/show.mjs"; const s=parseRss(fs.readFileSync("feed.xml","utf8")); console.log("cats",s.categories); s.episodes.forEach(e=>console.log(e.title.length, e.date, e.durationSec, e.descriptionWords, e.title));'
-      - name: Other shows through the parser
+          curl -sI -H 'Accept-Encoding: gzip, deflate, br' https://feeds.megaphone.fm/GLT1412515089 | grep -i "content-encoding\|content-length\|content-type\|^HTTP"
+          curl -sI -H 'Accept-Encoding: gzip, br' https://feeds.megaphone.fm/GLT1412515089 | grep -i "content-encoding\|^HTTP"
+      - name: Shows through the fixed reader
         run: |
           cat > t.mjs <<'JS'
           import { readShow } from './netlify/lib/show.mjs';
           import { scoreShow } from './netlify/lib/podcast-rules.mjs';
-          for (const l of process.argv.slice(2)) { try { const s = await readShow(l); const r = scoreShow(s, {}); console.log('OK', s.title, 'cats', JSON.stringify(s.categories), r.score, r.checks.map(c=>c.id+'='+c.status).join(' ')); } catch (e) { console.log('FAIL', l, e.message); } }
+          for (const l of process.argv.slice(2)) { try { const s = await readShow(l); const r = scoreShow(s, {}); console.log('OK', s.title, '| cats', JSON.stringify(s.categories), '| art', s.hasArtwork, '| eps', s.episodes.length, '|', r.score, r.checks.map(c=>c.id+'='+c.status).join(' ')); } catch (e) { console.log('FAIL', l, e.code, e.message); } }
           JS
-          node t.mjs https://podcasts.apple.com/gb/podcast/the-rest-is-history/id1537788786 https://feeds.npr.org/510289/podcast.xml https://feeds.megaphone.fm/GLT1412515089 https://podcasts.apple.com/gb/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644 https://feeds.simplecast.com/54nAGcIl
+          node t.mjs https://podcasts.apple.com/gb/podcast/the-dokkcast/id1896779176 https://podcasts.apple.com/gb/podcast/the-rest-is-history/id1537788786 https://feeds.npr.org/510289/podcast.xml https://podcasts.apple.com/gb/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644 https://feeds.simplecast.com/54nAGcIl https://feeds.megaphone.fm/GLT1412515089 https://feeds.transistor.fm/dokkcast-462f92ad-cf46-484b-a80c-ba4bcd8a976d
