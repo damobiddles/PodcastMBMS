@@ -6,9 +6,10 @@
   "scripts": {
     "test": "node --test netlify/tests/*.test.mjs"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.8.0",
     "@netlify/blobs": "^11.1.9"
   }
 }

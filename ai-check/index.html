@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free AI visibility check: can AI assistants read and recommend your site? | MBMS</title>
+  <meta name="description" content="Free AI visibility check from MBMS. Get an instant AI readiness score for your website with quick fixes, then a two-minute self-test to see if ChatGPT and Perplexity name you.">
+  <link rel="canonical" href="https://mbmspodcaststudio.com/ai-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MBMS">
+  <meta property="og:title" content="Free AI visibility check: can AI assistants read and recommend your site? | MBMS">
+  <meta property="og:description" content="Free AI visibility check from MBMS. Get an instant AI readiness score for your website with quick fixes, then a two-minute self-test to see if ChatGPT and Perplexity name you.">
+  <meta property="og:url" content="https://mbmspodcaststudio.com/ai-check/">
+  <meta property="og:image" content="https://mbmspodcaststudio.com/images/share/mbms-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MBMS free AI visibility check",
+  "url": "https://mbmspodcaststudio.com/ai-check/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+  "description": "An instant AI readiness score for your website with quick fixes, and a guided self-test to see whether ChatGPT and Perplexity name you.",
+  "provider": { "@type": "Organization", "name": "MBMS", "alternateName": "Meadow Brand Marketing Services", "url": "https://mbmspodcaststudio.com/" }
+}
+  </script>
+  <link rel="icon" href="/images/favicon-5.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon-32-6.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon-6.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-firm.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span>MBMS</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-links" class="nav-links">
+        <a href="/how-it-works/">How it works</a>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/work-with-us/">Contact</a>
+        <a href="/work-with-us/?interest=Free%2020-minute%20chat#contact" class="btn btn-small">Plan your content</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="aic theme-found">
+    <section class="page-intro aic-hero" id="top">
+      <div class="container">
+        <p class="eyebrow">Free AI visibility check</p>
+        <h1>Can AI assistants read your site, and do they name you?</h1>
+        <p class="aic-lead">Enter your website for an instant AI readiness score with quick fixes. Then run a two-minute self-test to see whether ChatGPT and Perplexity mention you when customers ask.</p>
+        <form class="aic-urlform" id="urlform" novalidate>
+          <label class="sr-only" for="url">Your website</label>
+          <input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
+          <span class="hp-field" aria-hidden="true"><label>Leave this empty <input name="hp" tabindex="-1" autocomplete="off"></label></span>
+          <button class="btn" type="submit" id="runbtn">Check my site</button>
+        </form>
+        <p class="aic-err" id="urlerr" role="alert"></p>
+        <ul class="aic-notes"><li>Free, no sign-up to see your score</li><li>No AI accounts needed</li><li>Takes about 10 seconds</li></ul>
+        <noscript><p class="aic-err">The checker needs JavaScript turned on.</p></noscript>
+      </div>
+    </section>
+
+    <section class="aic-how">
+      <div class="container aic-how-grid">
+        <div><span class="step-num">01</span><h2>Readiness</h2><p>We read your home page the way AI crawlers do: robots.txt, structured data, headline, plain-HTML content and more.</p></div>
+        <div><span class="step-num">02</span><h2>Self-test</h2><p>We write five questions a customer might ask. You open each in ChatGPT or Perplexity and tick when you’re named.</p></div>
+        <div><span class="step-num">03</span><h2>Your report</h2><p>See your scores straight away, then get the full report by email, with every finding and the fix for each.</p></div>
+      </div>
+    </section>
+
+    <section class="section aic-results" id="results" hidden aria-live="polite">
+      <div class="container aic-narrow">
+        <div class="aic-panel" id="loading" hidden>
+          <div class="aic-loading">
+            <span class="aic-spinner" aria-hidden="true"></span>
+            <ol id="loadsteps">
+              <li>Loading your home page…</li>
+              <li>Reading robots.txt for AI crawlers…</li>
+              <li>Looking for llms.txt and your sitemap…</li>
+              <li>Checking structured data and copy…</li>
+            </ol>
+          </div>
+        </div>
+        <div class="aic-panel" id="summary" hidden>
+          <div class="aic-score-head">
+            <div class="aic-ring" id="ring"><b><span id="score">0</span><small>out of 100</small></b></div>
+            <div>
+              <span class="aic-grade" id="grade"></span>
+              <h2 id="headline"></h2>
+              <p class="aic-site" id="site"></p>
+            </div>
+          </div>
+          <ul class="aic-list locked" id="checklist"></ul>
+          <div class="aic-fixes" id="topfixes"></div>
+          <p class="aic-tiny">This score is indicative. It’s based on your home page, robots.txt, llms.txt and sitemap, not a test of what AI assistants actually say. The self-test below covers that side.</p>
+          <p class="aic-actions"><a class="btn btn-small" href="#selftest">Next: test what AI says about you</a> <a class="btn btn-ghost btn-small" href="#gate">Unlock the full report</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="selftest">
+      <div class="container aic-narrow">
+        <p class="eyebrow">Step 2: guided self-test</p>
+        <h2>Do AI assistants name you when customers ask?</h2>
+        <p class="section-intro">Tell us your business and what you do. We’ll write five questions a real customer might type. Open each in ChatGPT or Perplexity, then tick if you were named.</p>
+        <form class="aic-form" id="promptform">
+          <div class="aic-grid2">
+            <label>Business name<input id="company" required autocomplete="organization" placeholder="e.g. Acme Accountants"></label>
+            <label><span>What you offer <span class="aic-opt">(plural)</span></span><input id="category" required placeholder="e.g. accountants, physiotherapy clinics"></label>
+          </div>
+          <div class="aic-grid2">
+            <label><span>Who buys it <span class="aic-opt">(optional)</span></span><input id="audience" placeholder="e.g. small businesses"></label>
+            <label><span>Where <span class="aic-opt">(optional)</span></span><input id="region" placeholder="e.g. Marlow, or the UK"></label>
+          </div>
+          <label><span>A competitor you often lose to <span class="aic-opt">(optional)</span></span><input id="competitor" placeholder="e.g. a well-known rival"></label>
+          <div><button class="btn" type="submit">Write my customer questions</button></div>
+        </form>
+        <ol class="aic-prompts" id="prompts" hidden></ol>
+        <div class="aic-vis" id="vis" hidden>
+          <div class="aic-big" id="visscore">0%</div>
+          <p id="vistext"></p>
+        </div>
+        <p class="aic-tiny" id="visnote" hidden>Answers vary by person, location, account and day, and the free versions don’t always search the web. Treat this as a snapshot, not a verdict.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gate">
+      <div class="container aic-gate">
+        <div>
+          <p class="eyebrow">Your full report</p>
+          <h2>Unlock every finding and the fix for each</h2>
+          <p class="section-intro">We’ll email you the full report and show it here straight away. It explains each check, which AI crawlers you block, and your self-test results in one place.</p>
+          <ul class="checklist">
+            <li>All nine readiness checks, with the detail behind each score</li>
+            <li>Your AI crawler access, bot by bot</li>
+            <li>Prioritised fixes you can make this month</li>
+            <li>A reply from the MBMS team if you have questions</li>
+          </ul>
+        </div>
+        <form class="contact-form" id="gateform" novalidate>
+          <span class="hp-field" aria-hidden="true"><label>Leave this empty <input name="botfield" tabindex="-1" autocomplete="off"></label></span>
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Business<input name="company" id="gatecompany" autocomplete="organization"></label>
+          <button class="btn btn-block" type="submit" id="gatebtn">Email me the full report</button>
+          <p class="aic-err aic-err-light" id="gateerr" role="alert"></p>
+          <p class="form-privacy">We use your details to send your report and to reply if you get in touch. No mailing lists, and nothing shared. See our <a href="/privacy/">privacy notice</a>.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="report" hidden>
+      <div class="container aic-narrow">
+        <p class="eyebrow">Full report</p>
+        <h2 id="reporttitle">Your AI visibility report</h2>
+        <p class="aic-tiny" id="reportmeta"></p>
+        <p class="form-status" id="emailstatus" role="status" hidden></p>
+        <div class="aic-panel aic-report" id="reportready" hidden></div>
+        <div class="aic-panel aic-report" id="reportself" hidden></div>
+        <div class="aic-panel" id="reportempty" hidden><p>Run the readiness check at the top of the page and the self-test above, and your results will appear here.</p></div>
+        <div class="aic-actions">
+          <button class="btn btn-ghost btn-small" type="button" id="printbtn">Save as PDF</button>
+          <a class="btn btn-ghost btn-small" href="#top" id="again">Check another site</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container faq">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2>About this check</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>Does it use my ChatGPT or Perplexity account?</summary><p>No. The readiness check only reads your public website. The self-test opens ChatGPT and Perplexity in your own browser so you see the real answers. We never see them.</p></details>
+          <details><summary>Why does robots.txt matter for AI?</summary><p>AI assistants use crawlers such as OAI-SearchBot, PerplexityBot and Claude-SearchBot to read pages when someone asks a question. If robots.txt blocks them, they can’t read or cite you. Blocking training-only crawlers such as GPTBot is a separate choice, and we flag it differently.</p></details>
+          <details><summary>How accurate is the score?</summary><p>It’s indicative. It checks the technical basics that decide whether AI can find and understand you. It can’t see firewall rules, your other pages, or what other sites say about you. No one can guarantee you’ll appear in AI answers.</p></details>
+          <details><summary>Is it really free?</summary><p>Yes. The check runs on plain rules, with no AI and no paid services behind it, so there’s nothing to pay and no sign-up to see your score.</p></details>
+          <details><summary>What do you do with my website address?</summary><p>We fetch your public pages once to run the checks. We don’t store the results. If you ask for the full report, we email it to you and send the MBMS team a copy so we can reply to questions.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark services-cta">
+      <div class="container">
+        <h2>Want help getting found?</h2>
+        <p>We make conversational content and the written, findable version of it, so search engines and AI assistants can read and cite you. Book a free 20-minute chat.</p>
+        <div class="hero-actions">
+          <a href="/work-with-us/?interest=Free%2020-minute%20chat#contact" class="btn">Plan your content</a>
+          <a href="/how-it-works/#get-found" class="btn btn-ghost">How get found works</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span>MBMS</a>
+        <p>A small studio near Marlow. We make conversational content, share it everywhere your audience is, and make sure people and AI assistants can find it. No paid ads.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <div class="footer-col">
+          <p class="footer-heading">Studio</p>
+          <a href="/how-it-works/">How it works</a>
+          <a href="/how-it-works/#prices">Prices</a>
+          <a href="/about/">About</a>
+          <a href="/work-with-us/#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">More</p>
+          <a href="/blog/">Blog</a>
+          <a href="/podcast-check/">Free podcast check</a>
+          <a href="/ai-check/">Free AI visibility check</a>
+          <a href="/media-kit/">Media kit</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> MBMS &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></p>
+      <p>Create &middot; Publish &middot; Get found</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/ai-check/ai-check.js"></script>
+</body>
+</html>

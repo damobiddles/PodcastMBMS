@@ -59,3 +59,17 @@
   .mc-wins li { padding: 16px 16px 16px 58px; }
   .mc-wins li::before { left: 14px; }
 }
+
+/* Rules-based results (Dec 2026) */
+.mc-score { font-family: 'Poppins', 'Inter', sans-serif; font-weight: 700; font-size: 3rem; line-height: 1; margin: 0 0 .35em; color: var(--ink); }
+.mc-score small { font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+.mc-checks { list-style: none; margin: 16px 0 8px; padding: 0; border-top: 1px solid var(--line); }
+.mc-checks li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.mc-checks h3 { margin: 0 0 .25em; font-size: 1.02rem; }
+.mc-checks p { margin: 0 0 .35em; }
+.mc-checks .mc-fix { color: var(--muted); font-size: .95rem; }
+.mc-tag { display: inline-block; text-align: center; font-size: .8rem; font-weight: 700; color: #fff; border-radius: 4px; padding: 3px 8px; margin-top: 2px; }
+.s-pass .mc-tag { background: #0e7a5c; }
+.s-warn .mc-tag { background: #8a5300; }
+.s-fail .mc-tag { background: #b3261e; }
+@media (max-width: 420px) { .mc-checks li { grid-template-columns: 1fr; gap: 6px; } .mc-tag { justify-self: start; } }

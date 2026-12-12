@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 const leads = () => getStore({ name: 'marketing-check-leads', consistency: 'strong' });
 const limits = () => getStore({ name: 'marketing-check-limits', consistency: 'strong' });
 
-const secret = () => process.env.CHECK_SECRET || process.env.ANTHROPIC_API_KEY || 'dev-only-secret';
+const secret = () => process.env.CHECK_SECRET || process.env.RESEND_API_KEY || 'dev-only-secret';
 export const hash = (s) => crypto.createHmac('sha256', secret()).update(String(s)).digest('hex').slice(0, 32);
 export const sign = (id) => crypto.createHmac('sha256', secret()).update(`optout:${id}`).digest('hex').slice(0, 32);
 export const verify = (id, token) => {
@@ -17,7 +17,7 @@ export const verify = (id, token) => {
 
 // ---- rate limits ------------------------------------------------------------
 // Per visitor (hashed IP), per email address, and a daily cap across the whole site
-// that is the hard ceiling on spend.
+// that keeps the free tiers (Resend, Netlify) well inside their limits.
 export const LIMITS = {
   perIpPerDay: Number(process.env.CHECK_LIMIT_PER_IP || 3),
   perEmailPerDay: Number(process.env.CHECK_LIMIT_PER_EMAIL || 2),
