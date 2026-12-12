@@ -90,9 +90,9 @@ export function scoreShow(show, { goal = 'other', now = Date.now() } = {}) {
   const lens = titles.map((t) => t.length).filter(Boolean);
   const avgLen = lens.length ? Math.round(lens.reduce((a, b) => a + b, 0) / lens.length) : 0;
   const long = titles.filter((t) => t.length > 90).length;
-  const titleSeen = `Of your last ${plural(n, 'episode')}, ${bare} ${bare === 1 ? 'has' : 'have'} a number-only title, ${numFirst} start${numFirst === 1 ? 's' : ''} with the episode number and ${long} ${long === 1 ? 'is' : 'are'} over 90 characters. Titles average ${avgLen} characters.`;
+  const titleSeen = `Of your last ${plural(n, 'episode')}, ${bare} ${bare === 1 ? 'has' : 'have'} a number-only title, ${numFirst} start${numFirst === 1 ? 's' : ''} with the episode number and ${long} ${long === 1 ? 'is' : 'are'} over 90 characters. Titles average ${avgLen} characters; many apps cut them off at about 60 to 70.`;
   if (bare) add('titles', 'Episode titles', 'fail', titleSeen, 'Give every episode a title that says what the listener will learn or who they’ll hear, in under 70 characters. Put any episode number at the end, if at all.', 1.5);
-  else if (pct(numFirst + long, n) >= 30 || avgLen < 20) add('titles', 'Episode titles', 'warn', titleSeen, 'Lead each title with the topic or the guest, keep it under 70 characters, and move episode numbers to the end so the first words do the work.', 1.5);
+  else if (pct(numFirst, n) >= 30 || pct(long, n) >= 20 || avgLen > 75 || avgLen < 20) add('titles', 'Episode titles', 'warn', titleSeen, 'Keep titles under 70 characters and put the topic first, so the part people see in an app says what the episode is about. Guest names and episode numbers can go at the end or in the notes.', 1.5);
   else add('titles', 'Episode titles', 'pass', titleSeen, 'Keep leading with the topic or guest. Try writing the title as the question the episode answers.');
 
   // 4. Show notes
@@ -136,7 +136,7 @@ export function scoreShow(show, { goal = 'other', now = Date.now() } = {}) {
     const ch = list.filter((e) => e.hasChapters).length;
     const tr = list.filter((e) => e.hasTranscript).length;
     if (tr) add('transcripts', 'Transcripts', pct(tr, n) >= 50 ? 'pass' : 'warn', `${tr} of your last ${plural(n, 'episode')} include a transcript in the feed.`, 'Add a transcript to every episode: it helps accessibility, and search engines and AI assistants can read it.', 1.5);
-    else add('transcripts', 'Transcripts', 'fail', 'None of your recent episodes include a transcript in the feed.', 'Turn on transcripts in your podcast host (many do it for free) or upload your own. Apps show them, and search engines and AI assistants can read them.', 1.5);
+    else add('transcripts', 'Transcripts', 'fail', 'None of your recent episodes include a transcript in your feed.', 'Apple Podcasts makes its own transcripts inside its app, but other apps, search engines and AI assistants only get one if it’s in your feed. Turn on transcripts in your podcast host or upload your own.', 1.5);
     if (ch) add('chapters', 'Chapters', pct(ch, n) >= 50 ? 'pass' : 'warn', `${ch} of your last ${plural(n, 'episode')} include chapters.`, 'Add chapters to every episode so listeners can jump to the part they want.', 0.5);
     else add('chapters', 'Chapters', 'warn', 'None of your recent episodes include chapters in the feed.', 'Add chapter markers in your podcast host so listeners can jump to the part they want.', 0.5);
     // 8. Website link
