@@ -1,7 +1,7 @@
 // Branded ink-and-sunflower emails for the podcast check. Table layout and inline
 // styles so it renders in Gmail, Outlook and Apple Mail.
 
-import { SERVICES, GOALS } from './audit-prompt.mjs';
+import { SERVICES, GOALS } from './podcast-rules.mjs';
 
 const INK = '#17161c';
 const SUN = '#ffc93c';
@@ -9,7 +9,7 @@ const MUTED = '#5c5866';
 const LINE = '#e4e3df';
 const STONE = '#f3f3f1';
 export const SITE = 'https://mbmspodcaststudio.com';
-export const BOOK_URL = `${SITE}/work-with-us/?interest=Free%2020-minute%20podcast%20chat#contact`;
+export const BOOK_URL = `${SITE}/work-with-us/?interest=Free%2020-minute%20chat#contact`;
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const font = "font-family:Inter,'Helvetica Neue',Arial,sans-serif;";
@@ -60,8 +60,15 @@ function shell({ preheader, heroEyebrow, heroTitle, heroIntro, body, footer }) {
 /** The email the visitor receives. */
 const SOURCE = { youtube: 'your YouTube channel’s recent uploads', apple: 'your show’s feed (found through Apple Podcasts)', rss: 'your show’s feed' };
 
-export function renderAuditEmail({ audit, business, url, source, optOutUrl }) {
-  const svc = SERVICES[audit.bigger_opportunity.service];
+const MARK = { pass: ['#0e7a5c', 'Good'], warn: ['#8a5300', 'Improve'], fail: ['#b3261e', 'Fix'] };
+function checklist(checks) {
+  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid ${LINE};border-radius:10px">${checks.map((c, i) => `<tr>
+    <td valign="top" style="${font}padding:12px 0 12px 16px;width:72px;${i ? `border-top:1px solid ${LINE};` : ''}"><span style="${head}display:inline-block;font-size:12px;color:#ffffff;background:${MARK[c.status][0]};border-radius:4px;padding:2px 8px">${MARK[c.status][1]}</span></td>
+    <td valign="top" style="${font}padding:12px 16px;font-size:14px;line-height:1.5;color:${INK};${i ? `border-top:1px solid ${LINE};` : ''}"><strong>${esc(c.label)}.</strong> ${esc(c.detail)}</td></tr>`).join('')}</table>`;
+}
+
+export function renderAuditEmail({ audit, score, checks = [], business, url, source, optOutUrl }) {
+  const svc = SERVICES[audit.bigger_opportunity.service] || SERVICES['plan-coach'];
   const host = (() => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; } })();
   const wins = audit.quick_wins.map((w, i) => `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 12px"><tr>
       <td width="40" valign="top"><span style="${head}display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;background:${SUN};border:1.5px solid ${INK};border-radius:999px;font-size:15px;color:${INK}">${i + 1}</span></td>
@@ -69,8 +76,10 @@ export function renderAuditEmail({ audit, business, url, source, optOutUrl }) {
     </tr></table>`).join('');
 
   const body = `
+  ${score != null ? `<tr><td style="padding:24px 32px 0"><p style="${head}margin:0;font-size:40px;line-height:1;color:${INK}">${esc(score)}<span style="font-size:18px;color:${MUTED}"> / 100</span></p></td></tr>` : ''}
   ${section('In short', p(audit.summary))}
   ${section('The show at a glance', `${p(audit.show.verdict, 'font-weight:600')}${p(audit.show.detail)}`)}
+  ${checks.length ? section('Every check', checklist(checks)) : ''}
   ${section('Episodes', observed('Titles', audit.titles) + observed('Descriptions and show notes', audit.descriptions) + observed('Publishing rhythm', audit.rhythm))}
   ${section('Three quick wins', wins)}
   <tr><td style="padding:12px 32px 0">
@@ -78,31 +87,33 @@ export function renderAuditEmail({ audit, business, url, source, optOutUrl }) {
       <p style="${head}margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8a5300">The bigger opportunity</p>
       <p style="${head}margin:0 0 8px;font-size:18px;color:${INK}">${esc(audit.bigger_opportunity.title)}</p>
       ${p(audit.bigger_opportunity.detail, 'font-size:15px')}
-      <p style="${font}margin:0;font-size:14px;color:${MUTED}">How we help: <a href="${esc(svc.url)}" style="color:${INK}">${esc(svc.name)}</a></p>
+      <p style="${font}margin:0;font-size:14px;color:${MUTED}">How we help: <a href="${esc(SITE + svc.url)}" style="color:${INK}">${esc(svc.name)}</a></p>
     </td></tr></table>
   </td></tr>
   <tr><td style="padding:28px 32px 8px">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${INK};border-radius:12px"><tr><td style="padding:24px">
       <p style="${head}margin:0 0 8px;font-size:20px;color:#f3f0ea">Want a second pair of eyes on this?</p>
-      <p style="${font}margin:0 0 16px;font-size:15px;line-height:1.6;color:#c9c6d1">In a free 20-minute podcast chat we’ll talk through your check, answer questions and agree the one or two things worth doing first. No obligation and no jargon.</p>
-      ${button(BOOK_URL, 'Book your free podcast chat')}
+      <p style="${font}margin:0 0 16px;font-size:15px;line-height:1.6;color:#c9c6d1">In a free 20-minute chat we’ll talk through your check, answer questions and agree the one or two things worth doing first. No obligation and no jargon.</p>
+      ${button(BOOK_URL, 'Book your free chat')}
     </td></tr></table>
   </td></tr>`;
 
-  const footer = `This check read only ${esc(SOURCE[source] || SOURCE.rss)} on the day you asked. We didn’t listen to or watch any episodes, and we can’t see artwork, downloads or reviews, so treat it as a starting point. You’re getting this because you asked for it on mbmspodcaststudio.com. We won’t add you to a mailing list. <a href="${esc(optOutUrl)}" style="color:${MUTED}">Delete my details</a> · <a href="${SITE}/privacy/" style="color:${MUTED}">Privacy</a><br>MBMS, Marlow, Buckinghamshire.`;
+  const footer = `This check read only ${esc(SOURCE[source] || SOURCE.rss)} on the day you asked. The score comes from fixed rules, the same for every show: no AI and no one guessing. We didn’t listen to or watch any episodes, and we can’t see downloads or reviews, so treat it as a starting point. You’re getting this because you asked for it on mbmspodcaststudio.com. We won’t add you to a mailing list. <a href="${esc(optOutUrl)}" style="color:${MUTED}">Delete my details</a> · <a href="${SITE}/privacy/" style="color:${MUTED}">Privacy</a><br>MBMS, Marlow, Buckinghamshire.`;
 
   const html = shell({
     preheader: audit.show.verdict,
     heroEyebrow: 'Your free podcast check',
     heroTitle: `${business || host}: your podcast check`,
-    heroIntro: `We read ${SOURCE[source] || SOURCE.rss} and wrote down what a new listener sees, what’s working and what we’d change first.`,
+    heroIntro: `We read ${SOURCE[source] || SOURCE.rss} and ran it through our podcast checks: what’s working and what we’d change first.`,
     body, footer,
   });
 
   const text = [
     `Your free podcast check: ${business || host}`,
     '',
+    ...(score != null ? [`SCORE: ${score}/100`, ''] : []),
     'IN SHORT', audit.summary, '',
+    ...(checks.length ? ['EVERY CHECK', ...checks.map((c) => `[${MARK[c.status][1]}] ${c.label}. ${c.detail}`), ''] : []),
     'THE SHOW AT A GLANCE', audit.show.verdict, audit.show.detail, '',
     'EPISODES',
     `Titles. What we saw: ${audit.titles.observed}`, audit.titles.comment, '',
@@ -110,8 +121,8 @@ export function renderAuditEmail({ audit, business, url, source, optOutUrl }) {
     `Publishing rhythm. What we saw: ${audit.rhythm.observed}`, audit.rhythm.comment, '',
     'THREE QUICK WINS',
     ...audit.quick_wins.map((w, i) => `${i + 1}. ${w.title}\n${w.detail}`), '',
-    'THE BIGGER OPPORTUNITY', audit.bigger_opportunity.title, audit.bigger_opportunity.detail, `How we help: ${svc.name} ${svc.url}`, '',
-    `Book your free 20-minute podcast chat: ${BOOK_URL}`, '',
+    'THE BIGGER OPPORTUNITY', audit.bigger_opportunity.title, audit.bigger_opportunity.detail, `How we help: ${svc.name} ${SITE}${svc.url}`, '',
+    `Book your free 20-minute chat: ${BOOK_URL}`, '',
     `This check read only ${SOURCE[source] || SOURCE.rss}. Delete my details: ${optOutUrl}`,
     'MBMS, Marlow',
   ].join('\n');
@@ -120,14 +131,14 @@ export function renderAuditEmail({ audit, business, url, source, optOutUrl }) {
 }
 
 /** The new-lead alert Damien receives. */
-export function renderLeadEmail({ lead, audit, costUsd, leadsUrl }) {
+export function renderLeadEmail({ lead, audit, score, leadsUrl }) {
   const rows = [
     ['Show', lead.business], ['Email', lead.email], ['Link', lead.url], ['Read from', lead.source], ['Who the show is for', lead.audience || '(not given)'],
     ['Main goal', lead.goal === 'other' && lead.goalOther ? `Other: ${lead.goalOther}` : GOALS[lead.goal]],
     ['Happy to hear from us', lead.followUp ? 'Yes' : 'No (only send what they asked for)'],
     ['Date', new Date(lead.createdAt).toLocaleString('en-GB', { timeZone: 'Europe/London' })],
-    ['Bigger opportunity', `${audit.bigger_opportunity.title} (${SERVICES[audit.bigger_opportunity.service].name})`],
-    ['Cost of this check', costUsd != null ? `about $${costUsd.toFixed(3)}` : 'unknown'],
+    ['Score', score != null ? `${score}/100` : 'n/a'],
+    ['Bigger opportunity', `${audit.bigger_opportunity.title} (${(SERVICES[audit.bigger_opportunity.service] || SERVICES['plan-coach']).name})`],
   ];
   const body = `<tr><td style="padding:24px 32px 0">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0">${rows.map(([k, v]) => `<tr>

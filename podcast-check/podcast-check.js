@@ -50,7 +50,7 @@
     progress.focus();
     progress.scrollIntoView({ behavior: 'smooth', block: 'start' });
     var step = 0; setStep(0);
-    var timer = setInterval(function () { if (step < 3) setStep(++step); }, 7000);
+    var timer = setInterval(function () { if (step < 3) setStep(++step); }, 2500);
 
     function reset(message) {
       clearInterval(timer);

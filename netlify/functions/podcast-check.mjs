@@ -1,13 +1,12 @@
 // POST /api/podcast-check
 // Free podcast check: validates the form, reads the visitor's show (RSS feed, Apple Podcasts
-// or YouTube channel), asks Claude for a short check, stores the lead, emails the visitor
-// their check and alerts MBMS.
+// or YouTube channel), scores it with fixed rules (no AI, no paid API), stores the lead,
+// emails the visitor their check and alerts MBMS.
 
 import crypto from 'node:crypto';
 import { FetchError } from '../lib/fetch-page.mjs';
 import { readShow } from '../lib/show.mjs';
-import { runAudit, estimateCostUsd, AuditError, MODEL } from '../lib/audit.mjs';
-import { GOALS } from '../lib/audit-prompt.mjs';
+import { scoreShow, GOALS } from '../lib/podcast-rules.mjs';
 import { renderAuditEmail, renderLeadEmail, SITE } from '../lib/render-email.mjs';
 import { checkLimits, isSuppressed, saveLead, sendEmail, sign } from '../lib/store.mjs';
 
@@ -31,7 +30,6 @@ function allowedOrigin(req) {
 export default async (req, context) => {
   if (req.method !== 'POST') return fail(405, 'Method not allowed', 'method');
   if (!allowedOrigin(req)) return fail(403, 'Please use the form on our website.', 'origin');
-  if (!process.env.ANTHROPIC_API_KEY) return fail(503, 'The free check is being switched on and isn’t ready just yet. Please book a free 20-minute chat instead, or try again tomorrow.', 'config');
 
   let body;
   try {
@@ -79,39 +77,28 @@ export default async (req, context) => {
   }
   const showUrl = link;
 
-  // 2. Ask Claude for the check
-  let result;
-  try {
-    result = await runAudit({ ...lead, show, finalUrl: showUrl });
-  } catch (e) {
-    console.error('[podcast-check] audit failed', e.code || e.message);
-    const message = e instanceof AuditError && e.code === 'config'
-      ? 'The check isn’t switched on yet. Please book a free 20-minute chat instead.'
-      : 'Our checker had a problem writing your check. Please try again in a minute, or book a free 20-minute chat.';
-    return fail(503, message, 'audit');
-  }
-  const { audit, usage } = result;
-  const costUsd = estimateCostUsd(usage);
+  // 2. Score the show with fixed rules
+  const { audit, score, checks } = scoreShow(show, { goal: lead.goal });
 
   // 3. Store the lead (email, show link, goal, date and the check itself)
   const id = crypto.randomUUID();
   const record = {
     id, createdAt: new Date().toISOString(), tool: 'podcast-check', ...lead,
-    business: show.title || '', url: showUrl, source: show.kind, episodesRead: show.episodes.length, audit,
-    model: result.model || MODEL, usage, costUsd, deploy: process.env.CONTEXT || 'dev',
+    business: show.title || '', url: showUrl, source: show.kind, episodesRead: show.episodes.length, audit, score, checks,
+    method: 'rules', deploy: process.env.CONTEXT || 'dev',
   };
   try { await saveLead(record); } catch (e) { console.error('[podcast-check] save failed', e.message); }
 
   // 4. Emails: the visitor's check, and the lead alert
   const optOutUrl = `${SITE}/api/podcast-check/opt-out?id=${id}&t=${sign(id)}`;
-  const visitorEmail = renderAuditEmail({ audit, business: show.title, url: showUrl, source: show.kind, optOutUrl });
-  const leadEmail = renderLeadEmail({ lead: record, audit, costUsd, leadsUrl: `${SITE}/api/podcast-check/leads.csv` });
+  const visitorEmail = renderAuditEmail({ audit, score, checks, business: show.title, url: showUrl, source: show.kind, optOutUrl });
+  const leadEmail = renderLeadEmail({ lead: record, audit, score, leadsUrl: `${SITE}/api/podcast-check/leads.csv` });
   const [emailed] = await Promise.all([
     sendEmail({ to: lead.email, ...visitorEmail, headers: { 'List-Unsubscribe': `<${optOutUrl}>` } }),
     process.env.CHECK_NOTIFY_TO ? sendEmail({ to: process.env.CHECK_NOTIFY_TO, ...leadEmail, replyTo: lead.email }) : Promise.resolve(false),
   ]);
 
-  return json(200, { ok: true, id, emailed, business: show.title, url: showUrl, source: show.kind, audit });
+  return json(200, { ok: true, id, emailed, business: show.title, url: showUrl, source: show.kind, audit, score, checks });
 };
 
 export const config = { path: ['/api/podcast-check', '/api/marketing-check'], method: ['POST'] };

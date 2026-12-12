@@ -4,7 +4,7 @@
 
 import crypto from 'node:crypto';
 import { listLeads } from '../lib/store.mjs';
-import { GOALS, SERVICES } from '../lib/audit-prompt.mjs';
+import { GOALS, SERVICES } from '../lib/podcast-rules.mjs';
 
 const deny = () => new Response('Password needed', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="MBMS leads", charset="UTF-8"', 'Cache-Control': 'no-store' } });
 const csv = (v) => { const s = String(v ?? ''); return /[",\n\r]/.test(s) || /^[=+\-@]/.test(s) ? `"${(/^[=+\-@]/.test(s) ? "'" : '') + s.replace(/"/g, '""')}"` : s; };
@@ -18,10 +18,10 @@ export default async (req) => {
   if (!crypto.timingSafeEqual(a, b)) return deny();
 
   const rows = await listLeads();
-  const header = ['date', 'tool', 'show or business', 'email', 'link', 'who the show is for', 'goal', 'happy to hear from us', 'bigger opportunity', 'service', 'summary', 'cost usd', 'site'];
+  const header = ['date', 'tool', 'show or business', 'email', 'link', 'who the show is for', 'goal', 'happy to hear from us', 'bigger opportunity', 'service', 'summary', 'score', 'site'];
   const lines = [header.join(',')].concat(rows.map((l) => [
     l.createdAt, l.tool || 'marketing-check', l.business, l.email, l.url, l.audience || l.sells, l.goal === 'other' && l.goalOther ? `Other: ${l.goalOther}` : (GOALS[l.goal] || l.goal),
-    l.followUp ? 'yes' : 'no', l.audit?.bigger_opportunity?.title, SERVICES[l.audit?.bigger_opportunity?.service]?.name || l.audit?.bigger_opportunity?.service, l.audit?.summary, l.costUsd, l.deploy,
+    l.followUp ? 'yes' : 'no', l.audit?.bigger_opportunity?.title, SERVICES[l.audit?.bigger_opportunity?.service]?.name || l.audit?.bigger_opportunity?.service, l.audit?.summary, l.score ?? '', l.deploy,
   ].map(csv).join(',')));
   return new Response('﻿' + lines.join('\r\n'), {
     headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="podcast-check-leads-${new Date().toISOString().slice(0, 10)}.csv"`, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },

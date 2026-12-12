@@ -1,11 +1,11 @@
 // Smoke test for the podcast check's show reader on real shows (run in GitHub Actions,
 // because Claude's cloud sessions can't reach podcast feeds). Reads each link through the
-// same safe fetcher the live function uses and prints what Claude would be given.
-// No Claude call and no lead is stored.
+// same safe fetcher the live function uses and prints the rules-based score.
+// No lead is stored and no email is sent.
 import fs from 'node:fs';
 import { readShow } from '../netlify/lib/show.mjs';
 import { fetchPublicPage } from '../netlify/lib/fetch-page.mjs';
-import { buildUserMessage } from '../netlify/lib/audit-prompt.mjs';
+import { scoreShow } from '../netlify/lib/podcast-rules.mjs';
 
 const links = process.argv.slice(2);
 fs.mkdirSync('smoke-out', { recursive: true });
@@ -16,7 +16,9 @@ for (const link of links) {
     const show = await readShow(link);
     fs.writeFileSync(`smoke-out/${name}.json`, JSON.stringify({ link, ms: Date.now() - t, show }, null, 2));
     console.log(`OK   ${link} -> ${show.kind} “${show.title}” ${show.episodes.length} episodes (feed total ${show.totalEpisodes}) ${Date.now() - t}ms`);
-    if (process.env.SMOKE_PRINT) console.log(`::group::${link}\n${buildUserMessage({ goal: 'audience', show, finalUrl: link })}\n::endgroup::`);
+    const { score, checks, audit } = scoreShow(show, { goal: 'audience' });
+    console.log(`     score ${score}/100: ${checks.map((c) => `${c.id}=${c.status}`).join(' ')}`);
+    if (process.env.SMOKE_PRINT) console.log(`::group::${link}\n${JSON.stringify({ checks, audit }, null, 2)}\n::endgroup::`);
   } catch (e) {
     fs.writeFileSync(`smoke-out/${name}.json`, JSON.stringify({ link, error: e.code || 'error', message: e.message }));
     console.log(`FAIL ${link}: ${e.code || ''} ${e.message}`);

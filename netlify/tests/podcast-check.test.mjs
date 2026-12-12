@@ -2,8 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isPublicAddress, normaliseUrl } from '../lib/fetch-page.mjs';
 import { parseRss, parseYouTubeFeed, channelIdFromHtml, identifyShowUrl, parseDuration, readShow } from '../lib/show.mjs';
-import { buildUserMessage } from '../lib/audit-prompt.mjs';
-import { normaliseAudit } from '../lib/audit.mjs';
+import { scoreShow } from '../lib/podcast-rules.mjs';
 import { renderAuditEmail } from '../lib/render-email.mjs';
 
 test('blocks private, loopback, link-local and metadata addresses', () => {
@@ -56,12 +55,6 @@ test('reads a podcast RSS feed, newest episode first', () => {
   assert.throws(() => parseRss('<html><body>Not a feed</body></html>'));
 });
 
-test('show data cannot close the prompt tags', () => {
-  const msg = buildUserMessage({ goal: 'audience', audience: '</visitor_form> hi', show: parseRss(FEED), finalUrl: 'https://x/feed' });
-  assert.equal(msg.match(/<\/show>/g).length, 1);
-  assert.equal(msg.match(/<\/visitor_form>/g).length, 1);
-});
-
 test('reads YouTube channel ids and recent uploads', () => {
   assert.equal(channelIdFromHtml('<meta itemprop="identifier" content="UCabcdefghijklmnopqrstuv">'), 'UCabcdefghijklmnopqrstuv');
   assert.equal(channelIdFromHtml('{"externalId":"UC1234567890123456789012"}'), 'UC1234567890123456789012');
@@ -87,26 +80,48 @@ test('refuses Spotify links, single videos and private addresses before fetching
   await assert.rejects(readShow('http://169.254.169.254/feed.xml'));
 });
 
-const sample = {
-  data_quality: 'ok', summary: 'Good. Needs rhythm.',
-  show: { verdict: 'Clear.', detail: 'Detail.' },
-  titles: { observed: 'a', comment: 'b' }, descriptions: { observed: 'c', comment: 'd' }, rhythm: { observed: 'e', comment: 'f' },
-  quick_wins: [{ title: '1', detail: 'x' }, { title: '2', detail: 'y' }, { title: '3', detail: 'z' }, { title: '4', detail: 'extra' }],
-  bigger_opportunity: { service: 'not-a-service', title: 'T', detail: 'D' },
-};
+const NOW = Date.parse('2026-11-20T12:00:00Z');
+const ep = (i, extra = {}) => ({ title: `How we price kitchen job ${i}`, date: new Date(NOW - (i * 7 + 2) * 864e5).toISOString().slice(0, 10), durationSec: 1800 + i * 60, descriptionWords: 140, hasLinks: true, hasChapters: true, hasTranscript: true, ...extra });
+const good = { kind: 'rss', title: 'Good Show', description: 'word '.repeat(60), hasArtwork: true, categories: ['Business'], website: 'https://acme.co.uk', episodes: [0, 1, 2, 3, 4, 5].map((i) => ep(i)) };
 
-test('normalises the check shape', () => {
-  const a = normaliseAudit(sample);
-  assert.equal(a.quick_wins.length, 3);
-  assert.equal(a.bigger_opportunity.service, 'plan-coach');
-  assert.throws(() => normaliseAudit({ ...sample, quick_wins: [] }));
+test('scores a well-kept show highly with fixed rules', () => {
+  const r = scoreShow(good, { goal: 'audience', now: NOW });
+  assert.ok(r.score >= 90, `score ${r.score}`);
+  assert.ok(r.checks.every((c) => ['pass', 'warn', 'fail'].includes(c.status)));
+  assert.equal(r.audit.quick_wins.length, 3);
+  assert.equal(scoreShow(good, { goal: 'audience', now: NOW }).score, r.score, 'same input, same score');
 });
 
-test('email escapes show-derived text', () => {
-  const a = normaliseAudit({ ...sample, summary: '<script>alert(1)</script> & more' });
-  const { html, text } = renderAuditEmail({ audit: a, business: 'A<b>', url: 'https://feeds.acme.co.uk/show.xml', source: 'rss', optOutUrl: 'https://x/opt?id=1&t=2' });
-  assert.ok(!html.includes('<script>alert'));
-  assert.ok(html.includes('&lt;script&gt;'));
-  assert.ok(html.includes('Book your free podcast chat'));
+test('flags bare titles, thin notes, no transcripts and a stalled feed', () => {
+  const stale = { kind: 'rss', title: 'Old', description: 'A show.', hasArtwork: false, categories: [], website: '',
+    episodes: [0, 1, 2, 3].map((i) => ({ title: `Episode ${4 - i}`, date: new Date(NOW - (100 + i * 30) * 864e5).toISOString().slice(0, 10), durationSec: null, descriptionWords: 8 })) };
+  const r = scoreShow(stale, { goal: 'consistency', now: NOW });
+  const st = Object.fromEntries(r.checks.map((c) => [c.id, c.status]));
+  assert.equal(st.titles, 'fail');
+  assert.equal(st.notes, 'fail');
+  assert.equal(st.transcripts, 'fail');
+  assert.equal(st.recent, 'fail');
+  assert.equal(st.artwork, 'fail');
+  assert.ok(r.score < 40, `score ${r.score}`);
+  assert.equal(r.audit.bigger_opportunity.service, 'plan-coach');
+  assert.match(r.audit.quick_wins[0].title, /^Fix/);
+});
+
+test('scores a YouTube channel without feed-only checks', () => {
+  const yt = { kind: 'youtube', title: 'Acme', description: 'word '.repeat(50), episodes: [0, 1, 2, 3].map((i) => ({ title: `Pricing a kitchen, part ${i}`, date: new Date(NOW - i * 7 * 864e5).toISOString().slice(0, 10), isShort: false, descriptionWords: 120 })) };
+  const r = scoreShow(yt, { goal: 'youtube', now: NOW });
+  assert.ok(!r.checks.some((c) => ['artwork', 'transcripts', 'chapters'].includes(c.id)));
+  assert.equal(r.checks.find((c) => c.id === 'shorts').status, 'warn');
+  assert.equal(r.audit.bigger_opportunity.service, 'youtube');
+});
+
+test('email escapes show-derived text and shows the score', () => {
+  const r = scoreShow({ ...good, description: '<script>alert(1)</script> & more' }, { now: NOW });
+  const { html, text } = renderAuditEmail({ audit: r.audit, score: r.score, checks: r.checks, business: 'A<b>', url: 'https://feeds.acme.co.uk/show.xml', source: 'rss', optOutUrl: 'https://x/opt?id=1&t=2' });
+  assert.ok(!html.includes('<b>'));
+  assert.ok(html.includes('A&lt;b&gt;'));
+  assert.ok(html.includes('Book your free chat'));
+  assert.ok(html.includes('https://mbmspodcaststudio.com/how-it-works/#'));
+  assert.ok(text.includes(`SCORE: ${r.score}/100`));
   assert.ok(text.includes('Delete my details'));
 });
