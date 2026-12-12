@@ -1072,3 +1072,20 @@ html .footer-bottom::before { content: ''; position: absolute; top: 0; left: 20p
   .site-header, .site-footer, .aic-hero, .aic-how, #selftest, #gate, .services-cta, .faq, .aic-actions, .aic .section:last-of-type { display: none !important; }
   #report { display: block !important; background: none; }
 }
+
+/* Packages (Dec 2026): Start, Grow, Full service */
+.package-sub { margin: -.3em 0 .6em; font-weight: 600; color: var(--muted); }
+.package .checklist { margin: .4em 0 1.2em; font-size: .95rem; }
+.package-note { font-size: .88rem; color: var(--muted); margin-top: auto; }
+.package .btn { margin-top: 1em; }
+.home-packages { margin-top: 56px; }
+.home-packages h3 { margin-bottom: .8em; }
+.home-packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.home-package { display: flex; flex-direction: column; gap: .3em; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); color: var(--ink); text-decoration: none; transition: border-color .15s; }
+.home-package:hover, .home-package:focus-visible { border-color: var(--ink); }
+.home-package strong { font-family: 'Poppins', 'Inter', sans-serif; font-size: 1.15rem; }
+.home-package span { color: var(--muted); }
+.home-package em { font-style: normal; font-weight: 700; margin-top: .4em; }
+.home-package-featured { box-shadow: inset 0 3px 0 var(--accent); }
+.home-packages-more { margin: 14px 0 0; }
+html .price-text span { font-size: clamp(1.6rem, 3vw, 2.2rem); }
