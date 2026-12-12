@@ -1,0 +1,19 @@
+name: tmp check e2e
+on: push
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call both checks on the PR 117 preview
+        run: |
+          B=https://deploy-preview-117--peaceful-torrone-22f39e.netlify.app
+          O="Origin: $B"
+          echo "== AI check"; curl -s -X POST $B/api/ai-check -H 'content-type: application/json' -H "$O" -d '{"url":"mbmspodcaststudio.com"}' > aic.json; head -c 400 aic.json; echo
+          echo "== AI check SSRF"; curl -s -X POST $B/api/ai-check -H 'content-type: application/json' -H "$O" -d '{"url":"http://169.254.169.254/"}'; echo
+          echo "== AI report"; node -e 'const r=require("./aic.json");process.stdout.write(JSON.stringify({name:"Test Run",email:"delivered@resend.dev",company:"MBMS test",hp:"",ready:r,self:null}))' > rep.json
+          curl -s -X POST $B/api/ai-check/report -H 'content-type: application/json' -H "$O" --data @rep.json; echo
+          S=$(( $(date +%s%3N) - 10000 ))
+          for U in "https://podcasts.apple.com/gb/podcast/the-rest-is-history/id1537788786" "https://feeds.npr.org/510289/podcast.xml"; do
+            echo "== Podcast check $U"
+            curl -s -X POST $B/api/podcast-check -H 'content-type: application/json' -H "$O" -d "{\"url\":\"$U\",\"goal\":\"audience\",\"email\":\"delivered@resend.dev\",\"consent\":true,\"follow_up\":false,\"started\":$S}" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log(j.ok,j.message||"",j.business,j.score,j.emailed,(j.checks||[]).map(c=>c.id+"="+c.status).join(" "));console.log(j.audit&&j.audit.summary)}catch(e){console.log(s.slice(0,400))}})'
+          done
