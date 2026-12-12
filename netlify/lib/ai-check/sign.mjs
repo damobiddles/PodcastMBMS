@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 
 function key() {
   const k = process.env.CHECK_SECRET || process.env.RESEND_API_KEY;
-  return k ? crypto.createHash("sha256").update("mbms-ai-check-sig:" + k).digest() : null;
+  return k ? crypto.createHash("sha256").update("merrowin-ai-check-sig:" + k).digest() : null;
 }
 
 const canon = (r) => JSON.stringify({ url: r.url, score: r.score, checks: r.checks, fixes: r.fixes, checkedAt: r.checkedAt });
