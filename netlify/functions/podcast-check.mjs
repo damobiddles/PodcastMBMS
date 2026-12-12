@@ -31,7 +31,7 @@ function allowedOrigin(req) {
 export default async (req, context) => {
   if (req.method !== 'POST') return fail(405, 'Method not allowed', 'method');
   if (!allowedOrigin(req)) return fail(403, 'Please use the form on our website.', 'origin');
-  if (!process.env.ANTHROPIC_API_KEY) return fail(503, 'The free check is being switched on and isn’t ready just yet. Please book a free 20-minute podcast chat instead, or try again tomorrow.', 'config');
+  if (!process.env.ANTHROPIC_API_KEY) return fail(503, 'The free check is being switched on and isn’t ready just yet. Please book a free 20-minute chat instead, or try again tomorrow.', 'config');
 
   let body;
   try {
@@ -60,22 +60,22 @@ export default async (req, context) => {
   if (!EMAIL_RE.test(lead.email)) return fail(400, 'Please check your email address.', 'email');
   if (!lead.consent) return fail(400, 'Please tick the box so we can send you your check.', 'consent');
 
-  if (await isSuppressed(lead.email)) return fail(403, 'This email address asked us not to contact it again. Get in touch through our Work with us page if that’s changed.', 'suppressed');
+  if (await isSuppressed(lead.email)) return fail(403, 'This email address asked us not to contact it again. Get in touch through our Contact page if that’s changed.', 'suppressed');
   const ip = context.ip || req.headers.get('x-nf-client-connection-ip') || 'unknown';
   const limited = await checkLimits({ ip, email: lead.email });
-  if (limited === 'site') return fail(429, 'We’ve had lots of requests today and paused new checks until tomorrow. Book a free 20-minute podcast chat instead and we’ll look at your show with you.', 'limit_site');
-  if (limited) return fail(429, 'You’ve run a few checks today already. Try again tomorrow, or book a free 20-minute podcast chat and we’ll look at it together.', 'limit_visitor');
+  if (limited === 'site') return fail(429, 'We’ve had lots of requests today and paused new checks until tomorrow. Book a free 20-minute chat instead and we’ll look at your show with you.', 'limit_site');
+  if (limited) return fail(429, 'You’ve run a few checks today already. Try again tomorrow, or book a free 20-minute chat and we’ll look at it together.', 'limit_visitor');
 
   // 1. Read the show
   let show;
   try { show = await readShow(link); } catch (e) {
     const message = e instanceof FetchError ? e.message : 'We couldn’t read that show just now.';
     console.warn('[podcast-check] read failed', e.code || e.message);
-    const tail = ['spotify', 'video', 'invalid'].includes(e.code) ? '' : ' You can try another link (Apple Podcasts, RSS feed or YouTube channel), or book a free 20-minute podcast chat and we’ll look at it with you.';
+    const tail = ['spotify', 'video', 'invalid'].includes(e.code) ? '' : ' You can try another link (Apple Podcasts, RSS feed or YouTube channel), or book a free 20-minute chat and we’ll look at it with you.';
     return fail(422, `${message}${tail}`, 'fetch');
   }
   if (!show.episodes || show.episodes.length === 0) {
-    return fail(422, 'We found the show but couldn’t see any episodes yet. Once you’ve published a few, try again, or book a free 20-minute podcast chat and we’ll help you plan the launch.', 'thin');
+    return fail(422, 'We found the show but couldn’t see any episodes yet. Once you’ve published a few, try again, or book a free 20-minute chat and we’ll help you plan the launch.', 'thin');
   }
   const showUrl = link;
 
@@ -86,8 +86,8 @@ export default async (req, context) => {
   } catch (e) {
     console.error('[podcast-check] audit failed', e.code || e.message);
     const message = e instanceof AuditError && e.code === 'config'
-      ? 'The check isn’t switched on yet. Please book a free 20-minute podcast chat instead.'
-      : 'Our checker had a problem writing your check. Please try again in a minute, or book a free 20-minute podcast chat.';
+      ? 'The check isn’t switched on yet. Please book a free 20-minute chat instead.'
+      : 'Our checker had a problem writing your check. Please try again in a minute, or book a free 20-minute chat.';
     return fail(503, message, 'audit');
   }
   const { audit, usage } = result;
