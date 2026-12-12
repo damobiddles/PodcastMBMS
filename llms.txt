@@ -1,6 +1,6 @@
 # MBMS
 
-> MBMS is a small, efficient marketing agency near Marlow, Buckinghamshire, UK. We make podcasts, video and written content, design brands and build websites, share it all everywhere our clients' audiences are, and make sure people and AI assistants can find them. We work with expert businesses of every kind. The only advertising we run is on LinkedIn.
+> MBMS is a marketing company near Marlow, Buckinghamshire, UK. We're efficient because we blend more than 15 years of human marketing experience with AI, which we use as a tool to stay current with trends and technology; people keep the work authentic. We create content (written, design, branding, websites, and podcasts and video), publish it everywhere our clients' audiences are, and make sure people and AI assistants can find them. We work with expert businesses of every kind. The only advertising we run is on LinkedIn.
 
 We work in three steps, and clients can use all three or just the one they need:
 
@@ -33,9 +33,9 @@ Prices are guidelines, not fixed rates.
 
 ## Pages
 
-- [Home](https://mbmspodcaststudio.com/): real conversations, made to be found; the three steps and the brands the team has worked with
+- [Home](https://mbmspodcaststudio.com/): a marketing company blending human experience with AI as a tool; the three steps and the brands the team has worked with
 - [How it works](https://mbmspodcaststudio.com/how-it-works/): create, publish and get found in detail, guide prices and FAQ
-- [About](https://mbmspodcaststudio.com/about/): a small marketing agency near Marlow and how we work
+- [About](https://mbmspodcaststudio.com/about/): a marketing company near Marlow and how we work
 - [Contact](https://mbmspodcaststudio.com/work-with-us/): book a free 20-minute chat
 - [Blog](https://mbmspodcaststudio.com/blog/): behind the scenes and practical advice
 - [Media kit](https://mbmspodcaststudio.com/media-kit/): logos, colours, fonts and company descriptions
