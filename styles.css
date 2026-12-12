@@ -1096,3 +1096,9 @@ html .price-text span { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .flow-diagram .flow-arrow { font-size: 1.4rem; color: var(--accent-text, #8a5300); }
 .post-figure-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
 .post-figure-row .post-figure { margin: 0; }
+
+/* Merrowin logo (Dec 2026). Logo files live in /images/brand/: swap them there. */
+html .brand, html .footer-brand .brand { background: none; border: 0; padding: 0; transform: none; box-shadow: none; display: inline-flex; align-items: center; line-height: 0; }
+html .brand img { display: block; height: 36px; width: auto; }
+html .footer-brand .brand img { height: 40px; }
+@media (max-width: 400px) { html .site-header .brand img { height: 32px; } }

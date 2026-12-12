@@ -1,6 +1,6 @@
-# MBMS
+# Merrowin
 
-> MBMS is a marketing company near Marlow, Buckinghamshire, UK. We're efficient because we blend more than 15 years of human marketing experience with AI, which we use as a tool to stay current with trends and technology; people keep the work authentic. We create content (written, design, branding, websites, and podcasts and video), publish it everywhere our clients' audiences are, and make sure people and AI assistants can find them. We work with expert businesses of every kind. The only advertising we run is on LinkedIn.
+> Merrowin is a marketing company near Marlow, Buckinghamshire, UK. We're efficient because we blend more than 15 years of human marketing experience with AI, which we use as a tool to stay current with trends and technology; people keep the work authentic. We create content (written, design, branding, websites, and podcasts and video), publish it everywhere our clients' audiences are, and make sure people and AI assistants can find them. We work with expert businesses of every kind. The only advertising we run is on LinkedIn.
 
 We work in three steps, and clients can use all three or just the one they need:
 
@@ -52,7 +52,7 @@ Prices are guidelines, not fixed rates.
 ## Blog posts
 
 - [The Dokkcast: how we make an evidence-led health podcast for Udokk](https://mbmspodcaststudio.com/blog/the-dokkcast-case-study/): client work for Udokk: production, website and content from every episode
-- [Arco Cyber: the marketing our team led in-house, before Sophos bought the business](https://mbmspodcaststudio.com/blog/arco-cyber-in-house-marketing/): in-house work (not client work) before MBMS: content, podcast, website and HubSpot CRM; Sophos acquired Arco Cyber in February 2026
+- [Arco Cyber: the marketing our team led in-house, before Sophos bought the business](https://mbmspodcaststudio.com/blog/arco-cyber-in-house-marketing/): in-house work (not client work) before Merrowin: content, podcast, website and HubSpot CRM; Sophos acquired Arco Cyber in February 2026
 - [How to get found when people ask AI, not just Google](https://mbmspodcaststudio.com/blog/get-found-by-ai-assistants/): how ChatGPT, Perplexity and Google’s AI answers find and cite businesses, and seven practical steps
 - [When AI makes the content, real conversations stand out](https://mbmspodcaststudio.com/blog/real-conversations-stand-out/)
 - [One episode in, a month of marketing out: how we use Offcuts](https://mbmspodcaststudio.com/blog/offcuts-month-of-marketing/)

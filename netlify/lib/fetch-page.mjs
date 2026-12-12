@@ -20,7 +20,7 @@ export const MAX_BYTES = 1_500_000; // 1.5 MB of HTML is plenty for a page
 export const MAX_FEED_BYTES = 4_000_000; // long-running shows have big feeds; newest episodes come first, so a cut-off is fine
 const TIMEOUT_MS = 9000;
 const MAX_REDIRECTS = 4;
-const UA = 'Mozilla/5.0 (compatible; MBMS-PodcastCheck/1.0; +https://mbmspodcaststudio.com/podcast-check/)';
+const UA = 'Mozilla/5.0 (compatible; Merrowin-PodcastCheck/1.0; +https://mbmspodcaststudio.com/podcast-check/)';
 const ACCEPT = {
   html: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5',
   xml: 'application/rss+xml,application/atom+xml,application/xml;q=0.9,text/xml;q=0.9,*/*;q=0.5',

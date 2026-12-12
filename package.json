@@ -1,5 +1,5 @@
 {
-  "name": "mbms-site",
+  "name": "merrowin-site",
   "private": true,
   "type": "module",
   "description": "Static site plus Netlify Functions for the free podcast check.",
