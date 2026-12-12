@@ -119,3 +119,22 @@
 .hero-note { margin: 1.1em 0 0; font-size: .95rem; color: var(--on-dark); }
 .hero-note a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .mc-teaser { margin-bottom: 14px; }
+
+/* Lean studio (Dec 2026): Create, Publish, Get found */
+.step-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 1.6em; }
+.step-card { display: flex; flex-direction: column; gap: .5em; padding: 28px 24px; background: var(--label); border: var(--border-soft); border-radius: var(--radius); color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.step-card:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--accent); }
+.step-card h3 { margin: 0; font-size: 1.4rem; }
+.step-card p { margin: 0; color: var(--muted); flex: 1; }
+.step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: 'Poppins', sans-serif; font-weight: 800; display: grid; place-items: center; }
+.work-cards .case-tag { margin: 0 0 .3em; }
+.price-list-title { margin: 2.2em 0 .8em; }
+#get-found .steps li { color: var(--on-dark); }
+#get-found .steps li strong { color: var(--white); }
+@media (max-width: 860px) { .step-cards { grid-template-columns: 1fr; } }
+.work-cards { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1080px) { .work-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .work-cards { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .work-grid { max-width: none; } }
+.principles-4 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 700px) { .principles-4 { grid-template-columns: 1fr; } }
