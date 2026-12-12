@@ -30,11 +30,8 @@ Prices are guidelines, not fixed rates.
 
 ## Pages
 
-- [Home](https://mbmspodcaststudio.com/): real conversations, made to be found; the three steps and our work
+- [Home](https://mbmspodcaststudio.com/): real conversations, made to be found; the three steps and the brands the team has worked with
 - [How it works](https://mbmspodcaststudio.com/how-it-works/): create, publish and get found in detail, guide prices and FAQ
-- [Our work](https://mbmspodcaststudio.com/case-studies/): The Dokkcast for Udokk, The Podcast Pivot, Offcuts and Post Desk
-- [Case study: The Dokkcast for Udokk](https://mbmspodcaststudio.com/case-studies/the-dokkcast/): an evidence-led health podcast with its own website, artwork and clips
-- [Offcuts and Post Desk](https://mbmspodcaststudio.com/case-studies/offcuts/): our own tools for turning one episode into a month of posts, checked by a person
 - [About](https://mbmspodcaststudio.com/about/): a small studio near Marlow and how we work
 - [Contact](https://mbmspodcaststudio.com/work-with-us/): book a free 20-minute chat
 - [Blog](https://mbmspodcaststudio.com/blog/): behind the scenes and practical advice
@@ -44,13 +41,13 @@ Prices are guidelines, not fixed rates.
 
 ## Blog posts
 
+- [How to get found when people ask AI, not just Google](https://mbmspodcaststudio.com/blog/get-found-by-ai-assistants/): how ChatGPT, Perplexity and Google’s AI answers find and cite businesses, and seven practical steps
 - [When AI makes the content, real conversations stand out](https://mbmspodcaststudio.com/blog/real-conversations-stand-out/)
 - [One episode in, a month of marketing out: how we use Offcuts](https://mbmspodcaststudio.com/blog/offcuts-month-of-marketing/)
 - [The full podcast package: planned, made, shared and grown for you](https://mbmspodcaststudio.com/blog/full-podcast-package/)
 - [How we use Riverside to record remote podcast guests](https://mbmspodcaststudio.com/blog/how-we-use-riverside/)
 - [We bring the studio to you: recording a podcast at your office](https://mbmspodcaststudio.com/blog/podcast-recording-at-your-office/)
 - [How to find the best clips in any podcast episode (free checklist)](https://mbmspodcaststudio.com/blog/how-to-find-the-best-podcast-clips/)
-- [Turn one conversation into a month of marketing: a podcast offer for Marlow, Maidenhead and Wycombe businesses](https://mbmspodcaststudio.com/blog/local-podcast-marketing-offer-marlow/)
 - [How to make any room sound good for a podcast](https://mbmspodcaststudio.com/blog/make-any-room-sound-good-for-a-podcast/)
 - [From Twickenham to Tokyo: Olympic rower John Collins on Jiu Jitsu Fieldnotes](https://mbmspodcaststudio.com/blog/john-collins-olympic-rower/)
 - [Video podcast or audio podcast: which does your business need?](https://mbmspodcaststudio.com/blog/video-or-audio-podcast/)

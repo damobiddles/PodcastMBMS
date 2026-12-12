@@ -53,3 +53,12 @@
 # Free podcast check switched off (Dec 2026): it uses a paid AI API. Code kept.
 /podcast-check/*  /how-it-works/  302!
 /podcast-check    /how-it-works/  302!
+# Our work hidden for now (Dec 2026): Damien will come back to it. Pages kept in /case-studies/.
+# Temporary (302) so the URLs can come back without browsers caching the redirect.
+/case-studies/*  /  302!
+/case-studies    /  302!
+/our-work/*      /  302!
+/our-work        /  302!
+# Local offer post hidden (Dec 2026): limited-time offer from October. Page kept.
+/blog/local-podcast-marketing-offer-marlow/*  /blog/  302!
+/blog/local-podcast-marketing-offer-marlow    /blog/  302!
