@@ -1,4 +1,4 @@
-# MBMS Podcast Studio website
+# MBMS website
 
 A static, single-page website for podcast recording, production and marketing services.
 

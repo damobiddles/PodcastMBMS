@@ -1,4 +1,4 @@
-# MBMS Podcast Studio
+# MBMS
 
 > MBMS is a small, efficient studio near Marlow, Buckinghamshire, UK. We make conversational content like podcasts, interviews and talking to camera, share it everywhere your audience is, and make sure people and AI assistants can find it. We work with expert businesses of every kind. We don't offer paid advertising.
 

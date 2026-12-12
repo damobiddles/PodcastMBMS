@@ -38,5 +38,5 @@
   link.textContent = svc[0]; link.href = svc[1];
   set('r-note', (data.emailed ? 'We’ve emailed you a copy. ' : '') + 'This check read only ' + source + '. We didn’t listen to or watch any episodes, and we can’t see artwork, downloads or reviews, so treat it as a starting point.');
   document.getElementById('mc-report').hidden = false;
-  document.title = name + ': your podcast check | MBMS Podcast Studio';
+  document.title = name + ': your podcast check | MBMS';
 })();
