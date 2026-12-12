@@ -55,6 +55,20 @@ test('reads a podcast RSS feed, newest episode first', () => {
   assert.throws(() => parseRss('<html><body>Not a feed</body></html>'));
 });
 
+test('reads channel tags that come after the items (Acast style)', () => {
+  const xml = `<rss><channel><title>Late Tags</title><item><title>One</title><pubDate>Mon, 16 Nov 2026 07:00:00 GMT</pubDate></item>
+    <itunes:category text="Health &amp; Fitness"><itunes:category text="Medicine"/></itunes:category></channel></rss>`;
+  const show = parseRss(xml);
+  assert.deepEqual(show.categories, ['Health & Fitness', 'Medicine']);
+  assert.equal(show.title, 'Late Tags');
+});
+
+test('long titles are flagged', () => {
+  const longEps = [0, 1, 2, 3, 4].map((i) => ({ ...ep(i), title: 'A really quite long title about something important with Professor Somebody Who Is Very Eminent ' + i }));
+  const r = scoreShow({ ...good, episodes: longEps }, { now: NOW });
+  assert.equal(r.checks.find((c) => c.id === 'titles').status, 'warn');
+});
+
 test('reads YouTube channel ids and recent uploads', () => {
   assert.equal(channelIdFromHtml('<meta itemprop="identifier" content="UCabcdefghijklmnopqrstuv">'), 'UCabcdefghijklmnopqrstuv');
   assert.equal(channelIdFromHtml('{"externalId":"UC1234567890123456789012"}'), 'UC1234567890123456789012');
