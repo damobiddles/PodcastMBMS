@@ -16,7 +16,7 @@ The site is hosted on Netlify, which publishes the `main` branch automatically.
 Changes are made on a separate branch and opened as a pull request; merging the
 pull request into `main` puts them live. There is no build step.
 
-Enquiries from the contact form are sent by [Web3Forms](https://web3forms.com) (free plan) to meadowbms@gmail.com. The access key in `index.html` is tied to that address and is safe to publish; to change the destination, create a new key for the new address. The address isn't shown anywhere on the site: visitors contact us only through the form. If sending fails, the form asks them to try again.
+Enquiries from the contact form are sent by [Web3Forms](https://web3forms.com) (free plan) to the inbox the access key was created for. The key in the contact forms (`work-with-us/`, `case-studies/the-dokkcast/`, `case-studies/offcuts/`) is tied to that inbox and is safe to publish, because it doesn’t reveal the address; to change the destination, create a new key for the new inbox and replace it in all three. Never write the inbox address in this repo: the whole repository root is published. The address isn't shown anywhere on the site: visitors contact us only through the form. If sending fails, the form asks them to try again.
 
 ## Adding a blog post
 

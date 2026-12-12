@@ -3,6 +3,9 @@
 /node_modules/*   /404.html  404!
 /package.json     /404.html  404!
 /package-lock.json /404.html  404!
+/README.md        /404.html  404!
+/scripts/*        /404.html  404!
+/.github/*        /404.html  404!
 # Old URLs that moved. Netlify reads this file automatically.
 /blog/introducing-the-pod-pivot/  /blog/introducing-the-podcast-pivot/  301
 /blog/introducing-the-pod-pivot   /blog/introducing-the-podcast-pivot/  301
