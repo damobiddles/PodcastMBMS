@@ -55,7 +55,9 @@ const isoDate = (s) => { const d = new Date(s); return Number.isNaN(d.getTime())
 
 export function parseRss(xml) {
   if (!/<rss[\s>]|<channel[\s>]/i.test(xml)) throw new FetchError('notfeed', 'That link isn’t a podcast feed we can read.');
-  const channel = xml.replace(/<item[\s>][\s\S]*$/i, ''); // channel-level tags come before the first item
+  // Channel-level tags are everything outside the items. Most hosts put them before the first
+  // item, but some (Acast, for example) put categories after the last one.
+  const channel = xml.replace(/<item[\s>][\s\S]*?<\/item>/gi, '');
   const items = blocks(xml, 'item');
   // Most feeds list newest first, but not all: sort by date before taking the newest
   const dated = items.map((it, i) => ({ it, i, t: Date.parse(stripTags(tagText(it, 'pubDate'))) || 0 }));
