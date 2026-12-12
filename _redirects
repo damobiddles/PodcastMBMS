@@ -50,3 +50,6 @@
 # Lean studio rethink (Dec 2026): Services folded into How it works
 /services/*  /how-it-works/  301
 /services    /how-it-works/  301
+# Free podcast check switched off (Dec 2026): it uses a paid AI API. Code kept.
+/podcast-check/*  /how-it-works/  302!
+/podcast-check    /how-it-works/  302!
