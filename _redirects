@@ -17,24 +17,24 @@
 /brand-kit/  /media-kit/  301
 /brand-kit   /media-kit/  301
 # Podcast refocus (Nov 2026): marketing-firm pages retired
-/services/podcasts/        /services/  301
-/services/podcasts         /services/  301
-/services/brand-strategy/*       /services/  301
-/services/brand-strategy         /services/  301
-/services/creative-web-design/*  /services/  301
-/services/creative-web-design    /services/  301
-/services/data-growth/*          /services/  301
-/services/data-growth            /services/  301
-/services/digital-marketing/*    /services/  301
-/services/digital-marketing      /services/  301
-/services/pr-influencer/*        /services/  301
-/services/pr-influencer          /services/  301
-/services/social-media/*         /services/#youtube  301
-/services/social-media           /services/#youtube  301
+/services/podcasts/        /how-it-works/  301
+/services/podcasts         /how-it-works/  301
+/services/brand-strategy/*       /how-it-works/  301
+/services/brand-strategy         /how-it-works/  301
+/services/creative-web-design/*  /how-it-works/  301
+/services/creative-web-design    /how-it-works/  301
+/services/data-growth/*          /how-it-works/  301
+/services/data-growth            /how-it-works/  301
+/services/digital-marketing/*    /how-it-works/  301
+/services/digital-marketing      /how-it-works/  301
+/services/pr-influencer/*        /how-it-works/  301
+/services/pr-influencer          /how-it-works/  301
+/services/social-media/*         /how-it-works/#publish  301
+/services/social-media           /how-it-works/#publish  301
 /approach/*            /how-it-works/  301
 /approach              /how-it-works/  301
-/illustrative-plans/*  /services/#packages  301
-/illustrative-plans    /services/#packages  301
+/illustrative-plans/*  /how-it-works/#prices  301
+/illustrative-plans    /how-it-works/#prices  301
 /brand-health-check/*  /work-with-us/#contact  301
 /brand-health-check    /work-with-us/#contact  301
 /case-studies/mbms-podcast-studio/*  /case-studies/  301
@@ -44,3 +44,6 @@
 /marketing-check/your-check/*  /podcast-check/your-check/  301
 /marketing-check/*  /podcast-check/  301
 /marketing-check    /podcast-check/  301
+# Lean studio rethink (Dec 2026): Services folded into How it works
+/services/*  /how-it-works/  301
+/services    /how-it-works/  301

@@ -1,19 +1,28 @@
-# MBMS Podcast Studio
+# MBMS
 
-> MBMS Podcast Studio is a two-person podcast studio based in Marlow, Buckinghamshire, UK, run by Damien and Peter Bidmead. We make, distribute and market podcasts for businesses: plan and coach, record (in a London studio, at the client's place or remotely), edit and transcribe, distribute in video and audio to every major platform, turn each episode into shorts and a monthly content calendar, and grow the show's YouTube channel. Clients can pick one service or all six.
+> MBMS is a small, efficient studio near Marlow, Buckinghamshire, UK. We make conversational content like podcasts, interviews and talking to camera, share it everywhere your audience is, and make sure people and AI assistants can find it. We work with expert businesses of every kind. We don't offer paid advertising.
 
-Damien has more than 15 years in marketing, agency-side and in-house, across B2B software, cybersecurity, insurance technology, healthcare, fintech, martech, FMCG, retail and video games. Peter leads YouTube and social growth, organically and without paid ads. We record at Great Portland Street Studio in London, bring a RØDE mobile studio to clients' offices and events in Marlow, the Thames Valley, London and beyond, and record remote guests with Riverside. We use our own apps, Offcuts (clips, captions and covers from each episode) and Post Desk (a month of posts laid out ready to publish). We don't offer paid advertising.
+We work in three steps, and clients can use all three or just the one they need:
 
-## Services and guide prices
+1. Create: a free 20-minute chat to agree the plan, then we record in our London studio (Great Portland Street) or travel to the client with our mobile kit, with remote guests welcome, then edit and transcribe.
+2. Publish: distribution in audio and video to every major podcast platform and YouTube, shorts from every episode made with our own tool Offcuts, and a monthly content calendar laid out in our own tool Post Desk. We can also grow the client's YouTube channel organically.
+3. Get found: SEO and AI visibility through CiteKind (https://citekind.com/), our AI visibility service. We test the questions buyers ask in search and in AI assistants like ChatGPT, Perplexity and Gemini, shape the client's site, transcripts and articles so they can be read and cited, and measure mentions and citations. No one can guarantee placement in AI answers, so we measure and report results. CiteKind's free AI visibility check: https://citekind.com/check/
 
-1. Plan and coach: show format, episode and guest planning, coaching and feedback. Included in the pilot episode, or quoted on its own
-2. Record: recording session £250 for up to 90 minutes, including preparation, sound check, monitoring and raw files. Studio, mobile (we come to you) or remote
-3. Edit and transcribe: audio editing from £175 per episode; audio and video editing from £350; edited transcripts from £85; show notes and descriptions from £95
-4. Distribute: video and audio on YouTube, Spotify, Apple Podcasts, Amazon Music and the other major apps, uploaded and scheduled. Quoted per show; included in the complete episode package
-5. Shorts and a monthly content calendar: clips, captions and covers made with Offcuts, laid out in Post Desk. Clips from an existing YouTube podcast: 5 clips from £195 per episode, 10 clips from £345, monthly clips (up to 20 a month) from £595 a month
-6. YouTube channel growth: titles, thumbnails, descriptions, playlists and Shorts that lead back to full episodes. Quoted per channel
+A small core team does the work, including Peter Bidmead, who leads YouTube and social growth, with trusted freelancers for camera, photography and design when a job needs them. The client deals with us throughout.
 
-Packages: pilot episode from £750; complete episode package (recording, editing, show notes, distribution and three social clips) from around £950 per episode; monthly packages tailored; the full podcast package (all six services) tailored. Prices are guidelines, not fixed rates.
+## Guide prices
+
+- Recording session: £250 for up to 90 minutes
+- Audio editing: from £175 per episode; audio and video editing from £350
+- Edited transcript: from £85 per episode; show notes and descriptions from £95
+- Shorts from one episode: 5 clips from £195, 10 clips from £345; monthly clips (up to 20 a month) from £595 a month
+- Pilot episode: from £750
+- Complete episode package (recording, editing, show notes, distribution and three shorts): from £950 per episode
+- Monthly packages: tailored
+- Distribution and YouTube channel growth: quoted per show
+- SEO and AI visibility with CiteKind: on request
+
+Prices are guidelines, not fixed rates.
 
 ## Our podcast
 
@@ -21,19 +30,20 @@ Packages: pilot episode from £750; complete episode package (recording, editing
 
 ## Pages
 
-- [Home](https://mbmspodcaststudio.com/): the six services, one episode into a month of content, recording options, The Dokkcast, why podcasts work, who we are, FAQ
-- [Services and prices](https://mbmspodcaststudio.com/services/): the six services in detail, Great Portland Street Studio, mobile and remote recording, YouTube clip packs, packages and podcast FAQ
-- [Free podcast check](https://mbmspodcaststudio.com/podcast-check/): paste an Apple Podcasts, RSS feed or YouTube channel link to get an instant written check of the show (description, titles, show notes, publishing rhythm, three quick wins and one bigger opportunity), also sent by email
-- [How it works](https://mbmspodcaststudio.com/how-it-works/): the first chat, five steps from planning to launch, time needed and ways to start
-- [Our work](https://mbmspodcaststudio.com/case-studies/): The Dokkcast for Udokk, Offcuts and Post Desk, and The Podcast Pivot
+- [Home](https://mbmspodcaststudio.com/): real conversations, made to be found; the three steps and our work
+- [How it works](https://mbmspodcaststudio.com/how-it-works/): create, publish and get found in detail, guide prices and FAQ
+- [Our work](https://mbmspodcaststudio.com/case-studies/): The Dokkcast for Udokk, The Podcast Pivot, Offcuts and Post Desk
 - [Case study: The Dokkcast for Udokk](https://mbmspodcaststudio.com/case-studies/the-dokkcast/): an evidence-led health podcast with its own website, artwork and clips
 - [Offcuts and Post Desk](https://mbmspodcaststudio.com/case-studies/offcuts/): our own tools for turning one episode into a month of posts, checked by a person
-- [About](https://mbmspodcaststudio.com/about/): Damien and Peter Bidmead, how we work and the sectors we know
-- [Work with us](https://mbmspodcaststudio.com/work-with-us/): services, guide prices, FAQ, the enquiry form and call booking
-- [Blog](https://mbmspodcaststudio.com/blog/): behind the scenes and practical podcasting advice
-- [Brand kit](https://mbmspodcaststudio.com/media-kit/): logos, colours, fonts, graphic rules, voice and naming, banners and company descriptions
-- [Privacy notice](https://mbmspodcaststudio.com/privacy/): what personal information we collect through the website and how we use it
-- [Website terms of use](https://mbmspodcaststudio.com/terms/): terms for using the website, guide prices and call requests
+- [About](https://mbmspodcaststudio.com/about/): a small studio near Marlow and how we work
+- [Contact](https://mbmspodcaststudio.com/work-with-us/): book a free 20-minute chat
+- [Blog](https://mbmspodcaststudio.com/blog/): behind the scenes and practical advice
+- [Media kit](https://mbmspodcaststudio.com/media-kit/): logos, colours, fonts and company descriptions
+- [Privacy notice](https://mbmspodcaststudio.com/privacy/)
+- [Website terms of use](https://mbmspodcaststudio.com/terms/)
+
+## Blog posts
+
 - [When AI makes the content, real conversations stand out](https://mbmspodcaststudio.com/blog/real-conversations-stand-out/)
 - [One episode in, a month of marketing out: how we use Offcuts](https://mbmspodcaststudio.com/blog/offcuts-month-of-marketing/)
 - [The full podcast package: planned, made, shared and grown for you](https://mbmspodcaststudio.com/blog/full-podcast-package/)
@@ -54,6 +64,4 @@ Packages: pilot episode from £750; complete episode package (recording, editing
 
 ## Contact
 
-Book a free 20-minute podcast chat: pick a weekday and time in the enquiry form, and we confirm by email
-We reply to every enquiry within two working days
-Enquiry form: https://mbmspodcaststudio.com/work-with-us/#contact
+Book a free 20-minute chat through the form at https://mbmspodcaststudio.com/work-with-us/#contact. Pick a weekday and time and we confirm by email. We reply to every enquiry within two working days.
