@@ -23,6 +23,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - env: { SMOKE_PRINT: '1' }
-        run: node scripts/podcast-check-smoke.mjs ${{ inputs.links || 'https://podcasts.apple.com/us/podcast/the-pod-pivot/id6817449302 https://podcasts.apple.com/gb/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644 https://podcasts.files.bbci.co.uk/p02nq0gn.xml https://www.youtube.com/@TheDiaryOfACEO https://open.spotify.com/show/57sq8LLsrorHbcUvYFdcgx' }}
+        run: node scripts/podcast-check-smoke.mjs ${{ inputs.links || 'https://podcasts.apple.com/us/podcast/the-pod-pivot/id6817449302 https://podcasts.apple.com/gb/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644 https://feeds.npr.org/510289/podcast.xml https://www.youtube.com/@TheDiaryOfACEO https://open.spotify.com/show/57sq8LLsrorHbcUvYFdcgx' }}
       - uses: actions/upload-artifact@v4
         with: { name: smoke-out, path: smoke-out/, retention-days: 3 }
