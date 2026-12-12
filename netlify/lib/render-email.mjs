@@ -45,7 +45,7 @@ function shell({ preheader, heroEyebrow, heroTitle, heroIntro, body, footer }) {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${STONE}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid ${LINE}">
   <tr><td style="background:${INK};padding:28px 32px 30px">
-    <span style="${head}display:inline-block;background:#24222b;color:#f3f0ea;border:1.5px solid #f3f0ea;padding:3px 10px;font-size:15px">MBMS</span>
+    <img src="${SITE}/images/brand/merrowin-lockup-dark-1200.png" width="150" height="32" alt="Merrowin" style="display:block;border:0;height:32px;width:150px">
     <p style="${head}margin:22px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:${SUN}">${esc(heroEyebrow)}</p>
     <h1 style="${head}margin:0 0 10px;font-size:28px;line-height:1.2;color:#f3f0ea">${esc(heroTitle)}</h1>
     ${heroIntro ? `<p style="${font}margin:0;font-size:16px;line-height:1.6;color:#c9c6d1">${esc(heroIntro)}</p>` : ''}
@@ -98,7 +98,7 @@ export function renderAuditEmail({ audit, score, checks = [], business, url, sou
     </td></tr></table>
   </td></tr>`;
 
-  const footer = `This check read only ${esc(SOURCE[source] || SOURCE.rss)} on the day you asked. The score comes from fixed rules, the same for every show: no AI and no one guessing. We didn’t listen to or watch any episodes, and we can’t see downloads or reviews, so treat it as a starting point. You’re getting this because you asked for it on mbmspodcaststudio.com. We won’t add you to a mailing list. <a href="${esc(optOutUrl)}" style="color:${MUTED}">Delete my details</a> · <a href="${SITE}/privacy/" style="color:${MUTED}">Privacy</a><br>MBMS, Marlow, Buckinghamshire.`;
+  const footer = `This check read only ${esc(SOURCE[source] || SOURCE.rss)} on the day you asked. The score comes from fixed rules, the same for every show: no AI and no one guessing. We didn’t listen to or watch any episodes, and we can’t see downloads or reviews, so treat it as a starting point. You’re getting this because you asked for it on mbmspodcaststudio.com. We won’t add you to a mailing list. <a href="${esc(optOutUrl)}" style="color:${MUTED}">Delete my details</a> · <a href="${SITE}/privacy/" style="color:${MUTED}">Privacy</a><br>Merrowin, Marlow, Buckinghamshire.`;
 
   const html = shell({
     preheader: audit.show.verdict,
@@ -124,7 +124,7 @@ export function renderAuditEmail({ audit, score, checks = [], business, url, sou
     'THE BIGGER OPPORTUNITY', audit.bigger_opportunity.title, audit.bigger_opportunity.detail, `How we help: ${svc.name} ${SITE}${svc.url}`, '',
     `Book your free 20-minute chat: ${BOOK_URL}`, '',
     `This check read only ${SOURCE[source] || SOURCE.rss}. Delete my details: ${optOutUrl}`,
-    'MBMS, Marlow',
+    'Merrowin, Marlow',
   ].join('\n');
 
   return { subject: `Your free podcast check: ${business || host}`, html, text };
@@ -146,7 +146,7 @@ export function renderLeadEmail({ lead, audit, score, leadsUrl }) {
       <td valign="top" style="${font}padding:6px 0;font-size:15px;color:${INK}">${esc(v)}</td></tr>`).join('')}</table>
   </td></tr>
   ${section('Their check said', p(audit.summary) + audit.quick_wins.map((w, i) => p(`${i + 1}. ${w.title}`, 'font-size:15px;margin-bottom:6px')).join(''))}
-  <tr><td style="padding:20px 32px 0">${button(`mailto:${lead.email}?subject=${encodeURIComponent('Your podcast check from MBMS')}`, 'Reply to them')}</td></tr>`;
+  <tr><td style="padding:20px 32px 0">${button(`mailto:${lead.email}?subject=${encodeURIComponent('Your podcast check from Merrowin')}`, 'Reply to them')}</td></tr>`;
   const html = shell({
     preheader: `${lead.business} (${lead.url}) asked for a podcast check`,
     heroEyebrow: 'New lead from the podcast check',

@@ -1,11 +1,11 @@
 // GET /api/podcast-check/opt-out?id=...&t=...  (old marketing check emails use /api/marketing-check/opt-out)
 // The "Delete my details" link in every check email. Deletes the stored lead, stops future
-// checks to that address, and tells MBMS so the alert email can be deleted too.
+// checks to that address, and tells Merrowin so the alert email can be deleted too.
 
 import { verify, deleteLead, sendEmail } from '../lib/store.mjs';
 import { esc, SITE } from '../lib/render-email.mjs';
 
-const page = (title, msg) => new Response(`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} | MBMS</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/styles-firm.css"></head>
+const page = (title, msg) => new Response(`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} | Merrowin</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/styles-firm.css"></head>
 <body><main id="main"><section class="section page-intro"><div class="container"><p class="eyebrow">Your details</p><h1>${esc(title)}</h1><p class="section-intro">${esc(msg)}</p>
 <div class="hero-actions" style="justify-content:flex-start"><a class="btn" href="${SITE}/">Back to the home page</a></div></div></section></main></body></html>`,
   { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
@@ -18,7 +18,7 @@ export default async (req) => {
   }
   // Mail clients and scanners sometimes open links automatically, so deleting needs a button press
   if (req.method === 'GET') {
-    return new Response(`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Delete my details | MBMS</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/styles-firm.css"></head>
+    return new Response(`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Delete my details | Merrowin</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/styles-firm.css"></head>
 <body><main id="main"><section class="section page-intro"><div class="container"><p class="eyebrow">Your details</p><h1>Delete my details</h1><p class="section-intro">This deletes your check and contact details from our records and stops any more emails about it.</p>
 <form method="POST" class="hero-actions" style="justify-content:flex-start"><button class="btn" type="submit">Delete my details</button></form></div></section></main></body></html>`,
       { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });

@@ -1,7 +1,7 @@
 // POST /api/podcast-check
 // Free podcast check: validates the form, reads the visitor's show (RSS feed, Apple Podcasts
 // or YouTube channel), scores it with fixed rules (no AI, no paid API), stores the lead,
-// emails the visitor their check and alerts MBMS.
+// emails the visitor their check and alerts Merrowin.
 
 import crypto from 'node:crypto';
 import { FetchError } from '../lib/fetch-page.mjs';

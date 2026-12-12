@@ -159,7 +159,7 @@
     $("report").hidden = false;
     var d = state.ready;
     $("reporttitle").textContent = state.company ? "AI visibility report: " + state.company : "Your AI visibility report";
-    $("reportmeta").textContent = "Generated " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + " by mbmspodcaststudio.com/ai-check. Results are indicative.";
+    $("reportmeta").textContent = "Generated " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + " by the Merrowin AI visibility check. Results are indicative.";
     if (d) {
       $("reportready").hidden = false;
       $("reportready").innerHTML = '<h3>AI readiness: ' + d.score + ' / 100</h3><p class="aic-site">' + esc(d.url) + '</p>' +

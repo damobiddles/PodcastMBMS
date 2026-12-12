@@ -69,7 +69,7 @@ function safeLookup(hostname, options, cb) {
   });
 }
 
-const UA = "Mozilla/5.0 (compatible; MBMSChecker/1.0; +https://mbmspodcaststudio.com/ai-check/)";
+const UA = "Mozilla/5.0 (compatible; MerrowinChecker/1.0; +https://mbmspodcaststudio.com/ai-check/)";
 
 function requestOnce(u, { timeout, maxBytes, accept }) {
   return new Promise((resolve, reject) => {

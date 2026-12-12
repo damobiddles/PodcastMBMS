@@ -10,7 +10,7 @@
   };
   var SOURCE = { youtube: 'your YouTube channel’s recent uploads', apple: 'your show’s feed (found through Apple Podcasts)', rss: 'your show’s feed' };
   var data = null;
-  try { data = JSON.parse(sessionStorage.getItem('mbms-podcast-check') || 'null'); } catch (e) { data = null; }
+  try { data = JSON.parse(sessionStorage.getItem('merrowin-podcast-check') || 'null'); } catch (e) { data = null; }
   if (!data || !data.audit || !data.audit.show) { document.getElementById('mc-missing').hidden = false; return; }
   var a = data.audit;
   var set = function (id, text) { document.getElementById(id).textContent = text || ''; };
@@ -50,5 +50,5 @@
   link.textContent = svc[0]; link.href = svc[1];
   set('r-note', (data.emailed ? 'We’ve emailed you a copy. ' : '') + 'This check read only ' + source + '. The score comes from fixed rules, the same for every show. We didn’t listen to or watch any episodes, and we can’t see downloads or reviews, so treat it as a starting point.');
   document.getElementById('mc-report').hidden = false;
-  document.title = name + ': your podcast check | MBMS';
+  document.title = name + ': your podcast check | Merrowin';
 })();
