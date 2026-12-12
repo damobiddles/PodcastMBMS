@@ -70,14 +70,14 @@
       return res.json().catch(function () { return { ok: false }; });
     }).then(function (data) {
       if (!data || !data.ok) {
-        return reset((data && data.message) || 'Something went wrong. Please try again in a minute, or book a free 20-minute podcast chat.');
+        return reset((data && data.message) || 'Something went wrong. Please try again in a minute, or book a free 20-minute chat.');
       }
       clearInterval(timer);
       setStep(4);
       try { sessionStorage.setItem('mbms-podcast-check', JSON.stringify(data)); } catch (err) { /* private mode: page falls back to email */ }
       location.href = '/podcast-check/your-check/';
     }).catch(function () {
-      reset('We couldn’t reach our checker. Check your connection and try again, or book a free 20-minute podcast chat.');
+      reset('We couldn’t reach our checker. Check your connection and try again, or book a free 20-minute chat.');
     });
   });
 })();
