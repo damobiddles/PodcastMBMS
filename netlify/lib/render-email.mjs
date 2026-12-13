@@ -8,7 +8,7 @@ const SUN = '#ffc93c';
 const MUTED = '#5c5866';
 const LINE = '#e4e3df';
 const STONE = '#f3f3f1';
-export const SITE = 'https://mbmspodcaststudio.com';
+export const SITE = 'https://merrowin.com';
 export const BOOK_URL = `${SITE}/work-with-us/?interest=Free%2020-minute%20chat#contact`;
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -98,7 +98,7 @@ export function renderAuditEmail({ audit, score, checks = [], business, url, sou
     </td></tr></table>
   </td></tr>`;
 
-  const footer = `This check read only ${esc(SOURCE[source] || SOURCE.rss)} on the day you asked. The score comes from fixed rules, the same for every show: no AI and no one guessing. We didn’t listen to or watch any episodes, and we can’t see downloads or reviews, so treat it as a starting point. You’re getting this because you asked for it on mbmspodcaststudio.com. We won’t add you to a mailing list. <a href="${esc(optOutUrl)}" style="color:${MUTED}">Delete my details</a> · <a href="${SITE}/privacy/" style="color:${MUTED}">Privacy</a><br>Merrowin, Marlow, Buckinghamshire.`;
+  const footer = `This check read only ${esc(SOURCE[source] || SOURCE.rss)} on the day you asked. The score comes from fixed rules, the same for every show: no AI and no one guessing. We didn’t listen to or watch any episodes, and we can’t see downloads or reviews, so treat it as a starting point. You’re getting this because you asked for it on merrowin.com. We won’t add you to a mailing list. <a href="${esc(optOutUrl)}" style="color:${MUTED}">Delete my details</a> · <a href="${SITE}/privacy/" style="color:${MUTED}">Privacy</a><br>Merrowin, Marlow, Buckinghamshire.`;
 
   const html = shell({
     preheader: audit.show.verdict,

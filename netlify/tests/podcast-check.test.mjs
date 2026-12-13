@@ -135,7 +135,7 @@ test('email escapes show-derived text and shows the score', () => {
   assert.ok(!html.includes('<b>'));
   assert.ok(html.includes('A&lt;b&gt;'));
   assert.ok(html.includes('Book your free chat'));
-  assert.ok(html.includes('https://mbmspodcaststudio.com/how-it-works/#'));
+  assert.ok(html.includes('https://merrowin.com/how-it-works/#'));
   assert.ok(text.includes(`SCORE: ${r.score}/100`));
   assert.ok(text.includes('Delete my details'));
 });
