@@ -38,8 +38,8 @@ if (toggle && links) {
   window.matchMedia('(min-width: 1181px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 }
 
-// Sends the contact form to Web3Forms, which emails it to us, without leaving the page.
-// Without JavaScript, the form still posts normally and Web3Forms redirects to /thank-you/.
+// Sends the contact form to Netlify Forms, which stores it and emails it to us, without leaving the page.
+// Without JavaScript, the form still posts normally and Netlify shows /thank-you/ (the form's action).
 const contactForm = document.getElementById('contact-form');
 contactForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -52,18 +52,16 @@ contactForm?.addEventListener('submit', async (e) => {
   const call = data.get('call_date') && data.get('call_time') ? `Call request ${callLabel(data.get('call_date'))}, ${data.get('call_time')}: ` : '';
   if (call) data.set('call_date', callLabel(data.get('call_date')));
   data.set('subject', `${call}${page}Enquiry: ${data.get('interest')} (${data.get('name')})`);
-  data.delete('redirect');
   button.disabled = true;
   button.textContent = 'Sending…';
   try {
-    const res = await fetch(contactForm.action, {
+    const res = await fetch('/', {
       method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: data,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(data).toString(),
       signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
     });
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || !json.success) throw new Error(json.message || res.status);
+    if (!res.ok) throw new Error(res.status);
     contactForm.reset();
     status.className = 'form-status form-status-ok';
     status.textContent = "Thanks, your enquiry has been sent. We'll reply within two working days.";
