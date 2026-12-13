@@ -72,7 +72,8 @@
 /marketing-check/your-check/*  /podcast-check/your-check/  301
 /marketing-check/*  /podcast-check/  301
 /marketing-check    /podcast-check/  301
-# Lean studio rethink (Dec 2026): Services folded into How it works
+# Lean studio rethink (Dec 2026): Services folded into How it works.
+# Not forced (no !), so the service pages added in Dec 2026 under /services/<name>/ are served; only missing URLs redirect.
 /services/*  /how-it-works/  301
 /services    /how-it-works/  301
 # Our work hidden for now (Dec 2026): Damien will come back to it. Pages kept in /case-studies/.
