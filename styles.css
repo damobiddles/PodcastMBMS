@@ -987,3 +987,53 @@ html .page-intro .hero-actions { justify-content: flex-start; margin-top: 28px; 
 @media (max-width: 900px) { .work-grid { max-width: none; } }
 .principles-4 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 700px) { .principles-4 { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   Interaction and accessibility polish (Dec 2026). Same brand, tokens only:
+   consistent motion, visible focus everywhere, AA contrast, steadier mobile layout.
+   ========================================================================== */
+:root { --ease: cubic-bezier(.2, .7, .2, 1); --speed: .18s; }
+
+/* Type: balanced headline breaks and no lonely last words in paragraphs */
+h1, h2, h3, .lede { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* One motion curve for buttons, cards and links; a small press on click */
+html .btn { transition: background-color var(--speed) var(--ease), border-color var(--speed) var(--ease), color var(--speed) var(--ease), transform var(--speed) var(--ease); }
+html .btn:active { transform: translateY(1px); }
+html :is(.step-card, .service-link, .post-card, .home-package, .proof-card) { transition: border-color var(--speed) var(--ease), box-shadow var(--speed) var(--ease), transform var(--speed) var(--ease); }
+html :is(.step-card, .post-card, .home-package, .proof-card):hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--dark) 35%, transparent); }
+.text-link, .prose a, .site-footer a, .nav-links a { transition: color var(--speed) var(--ease), text-decoration-color var(--speed) var(--ease); text-underline-offset: .2em; }
+
+/* Focus: a 3px ring that passes 3:1 on every background. Deep gold on light, sunflower on ink. */
+:is(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+:is(.section-dark, .site-footer, .post-cta, .hero, .page-intro, .post-hero) :is(a, button, summary, input, select, textarea):focus-visible { outline-color: var(--accent); }
+.contact-form :is(input, select, textarea):focus,
+:is(.faq, .post-faq) summary:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 1px; }
+.ag-cta .contact-form :is(input, select, textarea):focus, .section-dark .contact-form :is(input, select, textarea):focus { outline-color: var(--accent); }
+.ag-cta :focus-visible { outline-color: var(--accent-ink); }
+.contact-form :is(input, select, textarea):hover:not(:focus) { border-color: var(--muted); }
+
+/* Links inside sentences are underlined, so they don't rely on colour alone (footer Privacy, Terms) */
+.footer-bottom a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.footer-bottom a:hover { text-decoration-color: currentColor; }
+
+/* Brand strip: names were 4:1 on white, now above 4.5:1 */
+.logo-row li { opacity: .62; }
+
+/* Packages line up with the step cards above them */
+.home-packages-grid { gap: 20px; }
+
+/* Phones: stacked buttons share one width, so the main action reads first and evenly */
+@media (max-width: 480px) {
+  html .hero-actions { flex-direction: column; align-items: stretch; }
+  html .hero-actions .btn { text-align: center; }
+  .logos-head { flex-direction: column; gap: 10px; }
+}
+
+/* Reduced motion: no smooth scrolling, marquee, lifts or fades */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  html :is(.step-card, .post-card, .home-package, .proof-card):hover, html .btn:active { transform: none; }
+}
