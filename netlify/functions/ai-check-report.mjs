@@ -1,5 +1,5 @@
 // POST /api/ai-check/report  ->  emails the visitor their AI visibility report (Resend),
-// and sends the MBMS team a copy at CHECK_NOTIFY_TO (set in Netlify, never in the code).
+// and sends the Merrowin team a copy at CHECK_NOTIFY_TO (set in Netlify, never in the code).
 // Only signed readiness results (from /api/ai-check) and self-test ticks are accepted,
 // and every visitor-supplied string is length-limited, link-free and escaped,
 // so the endpoint can't be used to send arbitrary mail.
@@ -122,13 +122,13 @@ export function renderEmail({ name, company, ready, self }) {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${STONE}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background:#ffffff;border:1px solid ${LINE};border-radius:10px;overflow:hidden">
 <tr><td style="background:${INK};padding:28px 32px 30px">
-  <span style="${head}display:inline-block;background:#24222b;color:#f3f0ea;border:1.5px solid #f3f0ea;padding:3px 10px;font-size:15px">MBMS</span>
+  <img src="${SITE}/images/brand/merrowin-lockup-dark-1200.png" width="150" height="32" alt="Merrowin" style="display:block;border:0;height:32px;width:150px">
   <p style="${head}margin:22px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:${MINT}">Free AI visibility check</p>
   <h1 style="${head}margin:0;font-size:26px;line-height:1.2;color:#f3f0ea">${esc(title)}</h1>
 </td></tr>
 <tr><td style="padding:26px 32px 0;${font}font-size:15px;line-height:1.6;color:${INK}">
   <p style="margin:0 0 12px">${hi}</p>
-  <p style="margin:0">Here’s your full report from the MBMS AI visibility check, with every finding and the fix for each. Most fixes are things you or your web person can do this month.</p>
+  <p style="margin:0">Here’s your full report from the Merrowin AI visibility check, with every finding and the fix for each. Most fixes are things you or your web person can do this month.</p>
 </td></tr>
 ${readyHtml}${selfHtml}
 <tr><td style="padding:24px 32px 32px">
@@ -140,12 +140,12 @@ ${readyHtml}${selfHtml}
   <p style="${font}font-size:14px;color:${INK};margin:18px 0 0;line-height:1.6">Any questions about your results? Just reply to this email.</p>
 </td></tr>
 </table>
-<p style="${font}font-size:12px;color:${MUTED};margin:16px 0 0;line-height:1.5;max-width:640px">You’re getting this because you asked for your report at mbmspodcaststudio.com/ai-check. We won’t add you to a mailing list. <a href="${SITE}/privacy/" style="color:${MUTED}">Privacy</a><br>MBMS, Marlow, Buckinghamshire.</p>
+<p style="${font}font-size:12px;color:${MUTED};margin:16px 0 0;line-height:1.5;max-width:640px">You’re getting this because you asked for your report at merrowin.com/ai-check. We won’t add you to a mailing list. <a href="${SITE}/privacy/" style="color:${MUTED}">Privacy</a><br>Merrowin, Marlow, Buckinghamshire.</p>
 </td></tr></table></body></html>`;
 
-  const plain = [hi, '', 'Here’s your full report from the MBMS AI visibility check.', '', ...text,
+  const plain = [hi, '', 'Here’s your full report from the Merrowin AI visibility check.', '', ...text,
     'Want help getting found? Book a free 20-minute chat: ' + BOOK, '',
-    'Any questions about your results? Just reply to this email.', '', 'MBMS, Marlow, Buckinghamshire'].join('\n');
+    'Any questions about your results? Just reply to this email.', '', 'Merrowin, Marlow, Buckinghamshire'].join('\n');
   return { subject: ready ? `${company || new URL(ready.url).hostname} scored ${ready.score}/100 for AI readiness` : title, html, text: plain };
 }
 
@@ -190,7 +190,7 @@ export default async (req, context) => {
   const sent = await sendEmail({ to: email, ...mail });
   if (!sent) return json(502, { error: 'We couldn’t send the email just now, but your report is below.' });
 
-  // Copy for the MBMS team, so we can reply to questions (address set in Netlify only).
+  // Copy for the Merrowin team, so we can reply to questions (address set in Netlify only).
   if (process.env.CHECK_NOTIFY_TO) {
     const who = [name, company].filter(Boolean).join(', ');
     await sendEmail({

@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import { listLeads } from '../lib/store.mjs';
 import { GOALS, SERVICES } from '../lib/podcast-rules.mjs';
 
-const deny = () => new Response('Password needed', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="MBMS leads", charset="UTF-8"', 'Cache-Control': 'no-store' } });
+const deny = () => new Response('Password needed', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Merrowin leads", charset="UTF-8"', 'Cache-Control': 'no-store' } });
 const csv = (v) => { const s = String(v ?? ''); return /[",\n\r]/.test(s) || /^[=+\-@]/.test(s) ? `"${(/^[=+\-@]/.test(s) ? "'" : '') + s.replace(/"/g, '""')}"` : s; };
 
 export default async (req) => {

@@ -74,7 +74,7 @@
       }
       clearInterval(timer);
       setStep(4);
-      try { sessionStorage.setItem('mbms-podcast-check', JSON.stringify(data)); } catch (err) { /* private mode: page falls back to email */ }
+      try { sessionStorage.setItem('merrowin-podcast-check', JSON.stringify(data)); } catch (err) { /* private mode: page falls back to email */ }
       location.href = '/podcast-check/your-check/';
     }).catch(function () {
       reset('We couldn’t reach our checker. Check your connection and try again, or book a free 20-minute chat.');
