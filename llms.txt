@@ -41,6 +41,7 @@ Prices are guidelines, not fixed rates.
 
 ## Blog posts
 
+- [Should your video podcast go on Apple Podcasts and YouTube?](https://merrowin.com/blog/video-podcast-apple-podcasts-and-youtube/): publish to both, with YouTube as the main video home and Apple Podcasts video (HLS, 2026) where your host supports it; UK and US platform figures with sources, and a checklist
 - [B2B content marketing for professional services: start with your experts](https://merrowin.com/blog/b2b-content-marketing-from-expert-conversations/): what B2B content marketing is, why your experts’ own words work best, and a monthly plan that takes about three hours of their time
 - [SEO for professional services firms: the basics that still win in AI search](https://merrowin.com/blog/seo-for-professional-services-firms/): plain-English SEO for B2B and professional services firms, and how AI search changes the emphasis
 - [How to turn one expert interview into a month of B2B content](https://merrowin.com/blog/turn-one-interview-into-a-month-of-content/): a practical plan for turning one recorded conversation into an article, FAQs, LinkedIn posts, short videos and a newsletter
