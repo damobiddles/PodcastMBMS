@@ -139,3 +139,12 @@ test('email escapes show-derived text and shows the score', () => {
   assert.ok(text.includes(`SCORE: ${r.score}/100`));
   assert.ok(text.includes('Delete my details'));
 });
+
+test('the check endpoint answers 400, not a crash, for JSON that is not an object', async () => {
+  const { default: handler } = await import('../functions/podcast-check.mjs');
+  for (const raw of ['null', '42', '"x"', '[]']) {
+    const res = await handler(new Request('https://merrowin.com/api/podcast-check', { method: 'POST', body: raw, headers: { origin: 'https://merrowin.com' } }), {});
+    assert.equal(res.status, 400, raw);
+    assert.equal((await res.json()).code, 'body', raw);
+  }
+});

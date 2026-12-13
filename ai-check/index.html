@@ -43,18 +43,16 @@
   <link rel="icon" href="/images/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png">
   <meta name="theme-color" content="#ffffff">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/poppins-latin-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/styles-firm.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav">
       <a href="/" class="brand"><img src="/images/brand/merrowin-lockup.svg" width="169" height="36" alt="Merrowin"></a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
       <nav id="nav-links" class="nav-links">
@@ -76,7 +74,7 @@
         <form class="aic-urlform" id="urlform" novalidate>
           <label class="sr-only" for="url">Your website</label>
           <input id="url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
-          <span class="hp-field" aria-hidden="true"><label>Leave this empty <input name="hp" tabindex="-1" autocomplete="off"></label></span>
+          <span class="hp-field" aria-hidden="true"><label>Leave this empty <input type="text" name="hp" tabindex="-1" autocomplete="off"></label></span>
           <button class="btn" type="submit" id="runbtn">Check my site</button>
         </form>
         <p class="aic-err" id="urlerr" role="alert"></p>
@@ -130,14 +128,14 @@
         <p class="section-intro">Tell us your business and what you do. We’ll write five questions a real customer might type. Open each in ChatGPT or Perplexity, then tick if you were named.</p>
         <form class="aic-form" id="promptform">
           <div class="aic-grid2">
-            <label>Business name<input id="company" required autocomplete="organization" placeholder="e.g. Acme Accountants"></label>
-            <label><span>What you offer <span class="aic-opt">(plural)</span></span><input id="category" required placeholder="e.g. accountants, physiotherapy clinics"></label>
+            <label>Business name<input type="text" id="company" required autocomplete="organization" placeholder="e.g. Acme Accountants"></label>
+            <label><span>What you offer <span class="aic-opt">(plural)</span></span><input type="text" id="category" required placeholder="e.g. accountants, physiotherapy clinics"></label>
           </div>
           <div class="aic-grid2">
-            <label><span>Who buys it <span class="aic-opt">(optional)</span></span><input id="audience" placeholder="e.g. small businesses"></label>
-            <label><span>Where <span class="aic-opt">(optional)</span></span><input id="region" placeholder="e.g. Marlow, or the UK"></label>
+            <label><span>Who buys it <span class="aic-opt">(optional)</span></span><input type="text" id="audience" placeholder="e.g. small businesses"></label>
+            <label><span>Where <span class="aic-opt">(optional)</span></span><input type="text" id="region" placeholder="e.g. Marlow, or the UK"></label>
           </div>
-          <label><span>A competitor you often lose to <span class="aic-opt">(optional)</span></span><input id="competitor" placeholder="e.g. a well-known rival"></label>
+          <label><span>A competitor you often lose to <span class="aic-opt">(optional)</span></span><input type="text" id="competitor" placeholder="e.g. a well-known rival"></label>
           <div><button class="btn" type="submit">Write my customer questions</button></div>
         </form>
         <ol class="aic-prompts" id="prompts" hidden></ol>
@@ -163,10 +161,10 @@
           </ul>
         </div>
         <form class="contact-form" id="gateform" novalidate>
-          <span class="hp-field" aria-hidden="true"><label>Leave this empty <input name="botfield" tabindex="-1" autocomplete="off"></label></span>
-          <label>Name<input name="name" required autocomplete="name"></label>
+          <span class="hp-field" aria-hidden="true"><label>Leave this empty <input type="text" name="botfield" tabindex="-1" autocomplete="off"></label></span>
+          <label>Name<input type="text" name="name" required autocomplete="name"></label>
           <label>Email<input type="email" name="email" required autocomplete="email"></label>
-          <label>Business<input name="company" id="gatecompany" autocomplete="organization"></label>
+          <label>Business<input type="text" name="company" id="gatecompany" autocomplete="organization"></label>
           <button class="btn btn-block" type="submit" id="gatebtn">Email me the full report</button>
           <p class="aic-err aic-err-light" id="gateerr" role="alert"></p>
           <p class="form-privacy">We use your details to send your report and to reply if you get in touch. No mailing lists, and nothing shared. See our <a href="/privacy/">privacy notice</a>.</p>

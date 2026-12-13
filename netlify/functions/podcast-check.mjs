@@ -37,6 +37,8 @@ export default async (req, context) => {
     if (text.length > 8000) return fail(413, 'That’s more than the form needs.', 'size');
     body = JSON.parse(text);
   } catch { return fail(400, 'Something went wrong sending the form. Please try again.', 'body'); }
+  // Valid JSON that isn't an object (null, a number, a list) would otherwise throw below.
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return fail(400, 'Something went wrong sending the form. Please try again.', 'body');
 
   // Bot checks: hidden honeypot field and a minimum time on the page
   if (body.company_website || body.botcheck) return json(200, { ok: false, code: 'bot', message: 'Thanks.' });

@@ -15,29 +15,28 @@
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
+// Mobile menu. Guarded so a page without the menu never throws.
 const toggle = document.querySelector('.nav-toggle');
 const links = document.getElementById('nav-links');
 
-toggle.addEventListener('click', () => {
-  const open = links.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', String(open));
-});
-
-// Escape closes the mobile menu and returns focus to the menu button.
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && links.classList.contains('open')) {
-    links.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.focus();
-  }
-});
-
-links.querySelectorAll('a').forEach((a) =>
-  a.addEventListener('click', () => {
-    links.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  })
-);
+if (toggle && links) {
+  const setMenu = (open, returnFocus = false) => {
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open && returnFocus) toggle.focus();
+  };
+  toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  // Escape closes the menu and returns focus to the menu button.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && links.classList.contains('open')) setMenu(false, true);
+  });
+  // Choosing a link, tapping outside the menu or widening past the mobile layout closes it.
+  links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', (e) => {
+    if (links.classList.contains('open') && !links.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+  });
+  window.matchMedia('(min-width: 1181px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+}
 
 // Sends the contact form to Web3Forms, which emails it to us, without leaving the page.
 // Without JavaScript, the form still posts normally and Web3Forms redirects to /thank-you/.
@@ -46,6 +45,7 @@ contactForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const status = document.getElementById('form-status');
   const button = contactForm.querySelector('button[type="submit"]');
+  if (!status || !button || button.disabled) return;
   const label = button.textContent;
   const data = new FormData(contactForm);
   const page = data.get('page') ? `${data.get('page')}: ` : '';
@@ -60,8 +60,9 @@ contactForm?.addEventListener('submit', async (e) => {
       method: 'POST',
       headers: { Accept: 'application/json' },
       body: data,
+      signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
     });
-    const json = await res.json();
+    const json = await res.json().catch(() => ({}));
     if (!res.ok || !json.success) throw new Error(json.message || res.status);
     contactForm.reset();
     status.className = 'form-status form-status-ok';
@@ -76,34 +77,6 @@ contactForm?.addEventListener('submit', async (e) => {
   status.hidden = false;
 });
 
-// Playbook waitlist: same Web3Forms setup as the contact form.
-const waitlistForm = document.getElementById('waitlist-form');
-waitlistForm?.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const status = document.getElementById('waitlist-status');
-  const button = waitlistForm.querySelector('button[type="submit"]');
-  const data = new FormData(waitlistForm);
-  data.set('subject', `Playbook waitlist: ${data.get('name')} (${data.get('currently_making')})`);
-  data.delete('redirect');
-  button.disabled = true;
-  button.textContent = 'Joining…';
-  try {
-    const res = await fetch(waitlistForm.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
-    const json = await res.json();
-    if (!res.ok || !json.success) throw new Error(json.message || res.status);
-    waitlistForm.reset();
-    status.className = 'form-status form-status-ok';
-    status.textContent = "You're on the list. We'll email you when the playbook is ready.";
-    button.textContent = 'Joined';
-  } catch {
-    status.className = 'form-status form-status-error';
-    status.textContent = "Sorry, that didn't go through. Please check your connection and try again.";
-    button.disabled = false;
-    button.textContent = 'Join the waitlist';
-  }
-  status.hidden = false;
-});
-
 // Embeds YouTube videos from their data-youtube-id.
 document.querySelectorAll('.video-frame[data-youtube-id]').forEach((el) => {
   const id = el.dataset.youtubeId.trim();
@@ -112,8 +85,8 @@ document.querySelectorAll('.video-frame[data-youtube-id]').forEach((el) => {
   iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`;
   iframe.title = el.dataset.title || 'YouTube video';
   iframe.loading = 'lazy';
-  iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-  iframe.allowFullscreen = true;
+  // 'fullscreen' in allow replaces the old allowfullscreen attribute (no console warning).
+  iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
   el.replaceChildren(iframe);
 });
 

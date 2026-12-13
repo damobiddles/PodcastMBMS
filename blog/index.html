@@ -163,17 +163,16 @@
   <link rel="icon" href="../images/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../images/brand/apple-touch-icon.png">
   <meta name="theme-color" content="#ffffff">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/poppins-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav">
       <a href="/" class="brand"><img src="/images/brand/merrowin-lockup.svg" width="169" height="36" alt="Merrowin"></a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
       <nav id="nav-links" class="nav-links">
@@ -203,7 +202,7 @@
         <div class="post-list">
           <article class="post-card">
             <a href="the-dokkcast-case-study/" class="post-card-link">
-              <img fetchpriority="high" src="../images/share/the-dokkcast-case-study.jpg" width="1200" height="630" alt="The Dokkcast: how we make an evidence-led health podcast for Udokk">
+              <img fetchpriority="high" src="../images/share/the-dokkcast-case-study.jpg" srcset="../images/share/the-dokkcast-case-study-600.webp 600w, ../images/share/the-dokkcast-case-study.jpg 1200w" sizes="(max-width: 700px) 100vw, 350px" width="1200" height="630" alt="The Dokkcast: how we make an evidence-led health podcast for Udokk">
               <div class="post-card-body">
                 <p class="post-meta"><time datetime="2026-12-12">12 December 2026</time> &middot; Client work</p>
                 <h2>The Dokkcast: how we make an evidence-led health podcast for Udokk</h2>
@@ -214,7 +213,7 @@
           </article>
           <article class="post-card">
             <a href="arco-cyber-in-house-marketing/" class="post-card-link">
-              <img loading="lazy" src="../images/share/arco-cyber-in-house-marketing.jpg" width="1200" height="630" alt="Arco Cyber: the marketing our team led in-house, before Sophos bought the business">
+              <img loading="lazy" src="../images/share/arco-cyber-in-house-marketing.jpg" srcset="../images/share/arco-cyber-in-house-marketing-600.webp 600w, ../images/share/arco-cyber-in-house-marketing.jpg 1200w" sizes="(max-width: 700px) 100vw, 350px" width="1200" height="630" alt="Arco Cyber: the marketing our team led in-house, before Sophos bought the business">
               <div class="post-card-body">
                 <p class="post-meta"><time datetime="2026-12-12">12 December 2026</time> &middot; Past work</p>
                 <h2>Arco Cyber: the marketing our team led in-house, before Sophos bought the business</h2>
@@ -225,7 +224,7 @@
           </article>
           <article class="post-card theme-found">
             <a href="get-found-by-ai-assistants/" class="post-card-link">
-              <img loading="lazy" src="../images/share/get-found-by-ai-assistants.jpg" width="1200" height="630" alt="How to get found when people ask AI, not just Google">
+              <img loading="lazy" src="../images/share/get-found-by-ai-assistants.jpg" srcset="../images/share/get-found-by-ai-assistants-600.webp 600w, ../images/share/get-found-by-ai-assistants.jpg 1200w" sizes="(max-width: 700px) 100vw, 350px" width="1200" height="630" alt="How to get found when people ask AI, not just Google">
               <div class="post-card-body">
                 <p class="post-meta"><time datetime="2026-12-12">12 December 2026</time> &middot; Get found</p>
                 <h2>How to get found when people ask AI, not just Google</h2>
@@ -236,7 +235,7 @@
           </article>
           <article class="post-card">
             <a href="real-conversations-stand-out/" class="post-card-link">
-              <img loading="lazy" src="../images/share/real-conversations-stand-out-ink.jpg" width="1200" height="630" alt="When AI makes the content, real conversations stand out">
+              <img loading="lazy" src="../images/share/real-conversations-stand-out-ink.jpg" srcset="../images/share/real-conversations-stand-out-ink-600.webp 600w, ../images/share/real-conversations-stand-out-ink.jpg 1200w" sizes="(max-width: 700px) 100vw, 350px" width="1200" height="630" alt="When AI makes the content, real conversations stand out">
               <div class="post-card-body">
                 <p class="post-meta"><time datetime="2026-11-13">13 November 2026</time> &middot; Marketing</p>
                 <h2>When AI makes the content, real conversations stand out</h2>
@@ -267,7 +266,7 @@
         <div class="post-list">
           <article class="post-card">
             <a href="offcuts-month-of-marketing/" class="post-card-link">
-              <img loading="lazy" src="../images/share/offcuts-month-of-marketing-zine-2.jpg" width="1200" height="630" alt="One episode in, a month of marketing out">
+              <img loading="lazy" src="../images/share/offcuts-month-of-marketing-zine-2.jpg" srcset="../images/share/offcuts-month-of-marketing-zine-2-600.webp 600w, ../images/share/offcuts-month-of-marketing-zine-2.jpg 1200w" sizes="(max-width: 700px) 100vw, 350px" width="1200" height="630" alt="One episode in, a month of marketing out">
               <div class="post-card-body">
                 <p class="post-meta"><time datetime="2026-10-29">29 October 2026</time> &middot; Behind the scenes</p>
                 <h2>One episode in, a month of marketing out: how we use Offcuts</h2>
@@ -278,7 +277,7 @@
           </article>
           <article class="post-card">
             <a href="keep-your-podcast-youtube-channel-safe/" class="post-card-link">
-              <img loading="lazy" src="../images/share/keep-your-podcast-youtube-channel-safe-zine-2.jpg" width="1200" height="630" alt="Keep your podcast’s YouTube channel safe">
+              <img loading="lazy" src="../images/share/keep-your-podcast-youtube-channel-safe-zine-2.jpg" srcset="../images/share/keep-your-podcast-youtube-channel-safe-zine-2-600.webp 600w, ../images/share/keep-your-podcast-youtube-channel-safe-zine-2.jpg 1200w" sizes="(max-width: 700px) 100vw, 350px" width="1200" height="630" alt="Keep your podcast’s YouTube channel safe">
               <div class="post-card-body">
                 <p class="post-meta"><time datetime="2026-10-26">26 October 2026</time> &middot; Advice</p>
                 <h2>Fake brand deals are targeting podcasters on YouTube: how to keep your channel safe</h2>
@@ -471,6 +470,6 @@
     </div>
   </footer>
 
-  <script src="../script.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>

@@ -116,17 +116,16 @@
   <link rel="icon" href="../../images/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../../images/brand/apple-touch-icon.png">
   <meta name="theme-color" content="#ffffff">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css">
+  <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/poppins-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav">
       <a href="/" class="brand"><img src="/images/brand/merrowin-lockup.svg" width="169" height="36" alt="Merrowin"></a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
       <nav id="nav-links" class="nav-links">
@@ -159,18 +158,18 @@
         <div class="table-wrap">
           <table class="compare">
             <thead>
-              <tr><th>What you need</th><th>What's involved</th><th>Guide price</th></tr>
+              <tr><th scope="col">What you need</th><th scope="col">What's involved</th><th scope="col">Guide price</th></tr>
             </thead>
             <tbody>
-              <tr><th>Recording session</th><td>Studio preparation, sound check, monitored recording and the raw files</td><td>£250 for up to 90 minutes</td></tr>
-              <tr><th>Mobile or remote recording</th><td>Our RØDE kit at your office or venue, or remote guests recorded with Riverside</td><td>Quoted to suit</td></tr>
-              <tr><th>Audio editing</th><td>A clean, balanced, tightly edited episode ready to publish</td><td>From £175 per episode</td></tr>
-              <tr><th>Audio and video editing</th><td>Edited audio plus a polished video version for YouTube and Spotify</td><td>From £350 per episode</td></tr>
-              <tr><th>Show notes</th><td>Episode descriptions and show notes that help people find you</td><td>From £95 per episode</td></tr>
-              <tr><th>Transcript</th><td>An accurate, readable transcript for accessibility and search</td><td>From £85 per episode</td></tr>
-              <tr><th>Social clips</th><td>Captioned short clips for LinkedIn, Shorts, Reels and TikTok</td><td>From £195 for 5 clips</td></tr>
-              <tr><th>Pilot episode</th><td>One episode to try it out: planning call, recording, audio and video edit, show notes and three social clips</td><td>From £750</td></tr>
-              <tr><th>Complete package</th><td>Recording, editing, show notes, distribution and three social clips</td><td>From around £950 per episode</td></tr>
+              <tr><th scope="row">Recording session</th><td>Studio preparation, sound check, monitored recording and the raw files</td><td>£250 for up to 90 minutes</td></tr>
+              <tr><th scope="row">Mobile or remote recording</th><td>Our RØDE kit at your office or venue, or remote guests recorded with Riverside</td><td>Quoted to suit</td></tr>
+              <tr><th scope="row">Audio editing</th><td>A clean, balanced, tightly edited episode ready to publish</td><td>From £175 per episode</td></tr>
+              <tr><th scope="row">Audio and video editing</th><td>Edited audio plus a polished video version for YouTube and Spotify</td><td>From £350 per episode</td></tr>
+              <tr><th scope="row">Show notes</th><td>Episode descriptions and show notes that help people find you</td><td>From £95 per episode</td></tr>
+              <tr><th scope="row">Transcript</th><td>An accurate, readable transcript for accessibility and search</td><td>From £85 per episode</td></tr>
+              <tr><th scope="row">Social clips</th><td>Captioned short clips for LinkedIn, Shorts, Reels and TikTok</td><td>From £195 for 5 clips</td></tr>
+              <tr><th scope="row">Pilot episode</th><td>One episode to try it out: planning call, recording, audio and video edit, show notes and three social clips</td><td>From £750</td></tr>
+              <tr><th scope="row">Complete package</th><td>Recording, editing, show notes, distribution and three social clips</td><td>From around £950 per episode</td></tr>
             </tbody>
           </table>
         </div>
@@ -281,6 +280,6 @@
     </div>
   </footer>
 
-  <script src="../../script.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>
