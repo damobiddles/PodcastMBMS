@@ -24,6 +24,13 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
+# Self-hosted fonts never change under the same name (a new version gets a new file name)
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+
 # Unlisted portfolio page (/damien/): keep it out of search results (shared by link only)
 [[headers]]
   for = "/damien/*"
