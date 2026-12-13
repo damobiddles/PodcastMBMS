@@ -23,7 +23,7 @@ function allowedOrigin(req) {
   if (!origin) return true; // some privacy tools strip it; other checks still apply
   try {
     const host = new URL(origin).hostname;
-    return host === 'mbmspodcaststudio.com' || host === 'www.mbmspodcaststudio.com' || host.endsWith('--peaceful-torrone-22f39e.netlify.app') || host === 'peaceful-torrone-22f39e.netlify.app' || host === 'localhost';
+    return host === 'merrowin.com' || host === 'www.merrowin.com' || host.endsWith('--peaceful-torrone-22f39e.netlify.app') || host === 'peaceful-torrone-22f39e.netlify.app' || host === 'localhost';
   } catch { return false; }
 }
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mbmspodcaststudio.com/sitemap.xml
+Sitemap: https://merrowin.com/sitemap.xml

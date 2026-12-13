@@ -12,7 +12,7 @@ export const config = {
   rateLimit: { windowLimit: 3, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 };
 
-const SITE = 'https://mbmspodcaststudio.com';
+const SITE = 'https://merrowin.com';
 const BOOK = `${SITE}/work-with-us/?interest=Free%2020-minute%20chat#contact`;
 const INK = '#17161c', MINT = '#37d6a6', MINT_TEXT = '#0e7a5c', MUTED = '#5c5866', LINE = '#e4e3df', STONE = '#f3f3f1', WARN = '#b26b00', BAD = '#b3261e';
 const DAY = 86_400_000;
