@@ -9,7 +9,7 @@ const MUTED = '#5c5866';
 const LINE = '#e4e3df';
 const STONE = '#f3f3f1';
 export const SITE = 'https://merrowin.com';
-export const BOOK_URL = `${SITE}/work-with-us/?interest=Free%2020-minute%20chat#contact`;
+export const BOOK_URL = `${SITE}/work-with-us/?interest=Free%2020-minute%20call#contact`;
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const font = "font-family:Inter,'Helvetica Neue',Arial,sans-serif;";

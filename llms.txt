@@ -1,12 +1,12 @@
 # Merrowin
 
-> Merrowin is a marketing company near Marlow, Buckinghamshire, UK. We're efficient because we blend more than 15 years of human marketing experience with AI, which we use as a tool to stay current with trends and technology; people keep the work authentic. We create content (written, design, branding, websites, and podcasts and video), publish it everywhere our clients' audiences are, and make sure people and AI assistants can find them. We work with expert businesses of every kind. The only advertising we run is on LinkedIn.
+> Merrowin is a marketing company near Marlow, Buckinghamshire, UK. We're efficient because we blend more than 15 years of human marketing experience with AI, which we use as a tool to stay current with trends and technology; people keep the work authentic. We create content (written, design, branding, websites, and podcasts and video), publish it everywhere our clients' audiences are, and make sure people and AI assistants can find them. We work with B2B and professional services firms. Our flagship is a monthly content engine: one conversation with the client's experts each month, turned into a podcast or video, articles, clips and posts for every platform, set up to be found in search and by AI assistants. The only advertising we run is on LinkedIn.
 
 We work in three steps, and clients can use all three or just the one they need:
 
-1. Create: a free 20-minute chat to agree the plan, then we make it: podcasts, interviews and to-camera video (recorded in our London studio at Great Portland Street or at the client's place, remote guests welcome), articles and content for social media, design, branding and rebranding, and website design and build.
-2. Publish: content shaped for every platform (podcast apps and YouTube in audio and video, LinkedIn, Instagram, TikTok and the client's website), transcripts, shorts made with our own tool Offcuts, and a monthly content calendar laid out in our own tool Post Desk. We also grow YouTube and social channels, and run LinkedIn ads when they help.
-3. Get found: SEO and AI visibility (AEO) through CiteKind, our AI visibility service. We test the questions buyers ask in search and in AI assistants like ChatGPT, Perplexity and Gemini, shape the client's site, transcripts and articles so they can be read and cited, and measure mentions and citations. No one can guarantee placement in AI answers, so we measure and report results. Free AI visibility check: https://merrowin.com/ai-check/ . Free podcast check: https://merrowin.com/podcast-check/
+1. Create: a free 20-minute call to agree the plan, then we make it: podcasts, interviews and to-camera video (recorded in our London studio at Great Portland Street or at the client's place, remote guests welcome), articles and content for social media, design, branding and rebranding, and website design and build.
+2. Publish: content shaped for every platform (podcast apps and YouTube in audio and video, LinkedIn, Instagram, TikTok and the client's website), transcripts, shorts made with our own clip tool, and a monthly content calendar. We also grow YouTube and social channels, and run LinkedIn ads when they help.
+3. Get found: SEO and AI visibility (AEO). We test the questions buyers ask in search and in AI assistants like ChatGPT, Perplexity and Gemini, shape the client's site, transcripts and articles so they can be read and cited, and measure mentions and citations. No one can guarantee placement in AI answers, so we measure and report results. Free AI visibility check: https://merrowin.com/ai-check/ . Free podcast check: https://merrowin.com/podcast-check/
 
 A small core team does the work, including Peter Bidmead, who leads YouTube and social growth, with trusted freelancers for camera, photography and design when a job needs them. The client deals with us throughout.
 
@@ -17,20 +17,7 @@ Packages:
 - Grow (a monthly content engine): from £1,545 a month (one complete episode plus monthly clips). Three-month minimum, then month to month. LinkedIn ad management is an optional add-on priced on request; ad spend billed separately.
 - Full service (brand to found): brand refresh or rebrand, website design and build, everything in Grow, SEO and AI visibility set-up. On request, scoped per project.
 
-Individual prices:
-
-- Recording session: £250 for up to 90 minutes
-- Audio editing: from £175 per episode; audio and video editing from £350
-- Edited transcript: from £85 per episode; show notes and descriptions from £95
-- Shorts from one episode: 5 clips from £195, 10 clips from £345; monthly clips (up to 20 a month) from £595 a month
-- Pilot episode: from £750
-- Complete episode package (recording, editing, show notes, distribution and three shorts): from £950 per episode
-- Monthly packages: tailored
-- Distribution and YouTube channel growth: quoted per show
-- Content for every platform and LinkedIn ads: on request
-- Design, branding and rebranding: on request
-- Website design and build: on request
-- SEO and AI visibility with CiteKind: on request
+Single pieces (an episode, a clip pack, a brand refresh, a website and so on) are quoted on the free 20-minute call.
 
 Prices are guidelines, not fixed rates.
 
@@ -41,9 +28,9 @@ Prices are guidelines, not fixed rates.
 ## Pages
 
 - [Home](https://merrowin.com/): a marketing company blending human experience with AI as a tool; the three steps and the brands the team has worked with
-- [How it works](https://merrowin.com/how-it-works/): create, publish and get found in detail, guide prices and FAQ
+- [How it works](https://merrowin.com/how-it-works/): create, publish and get found in detail, the three packages and FAQ
 - [About](https://merrowin.com/about/): a marketing company near Marlow and how we work
-- [Contact](https://merrowin.com/work-with-us/): book a free 20-minute chat
+- [Contact](https://merrowin.com/work-with-us/): book a free 20-minute call
 - [Blog](https://merrowin.com/blog/): behind the scenes and practical advice
 - [Media kit](https://merrowin.com/media-kit/): logos, colours, fonts and company descriptions
 - [Privacy notice](https://merrowin.com/privacy/)
@@ -51,6 +38,8 @@ Prices are guidelines, not fixed rates.
 
 ## Blog posts
 
+- [The Dokkcast: how we make an evidence-led health podcast for Udokk](https://merrowin.com/blog/the-dokkcast-case-study/): client work. We record, edit and publish the show and make its clips and articles; 18 episodes by December 2026
+- [Arco Cyber: the marketing our team led in-house, before Sophos bought the business](https://merrowin.com/blog/arco-cyber-in-house-marketing/): past in-house work (not client work): articles, a podcast, a HubSpot website and CRM; Sophos acquired Arco Cyber in February 2026
 - [How to get found when people ask AI, not just Google](https://merrowin.com/blog/get-found-by-ai-assistants/): how ChatGPT, Perplexity and Google’s AI answers find and cite businesses, and seven practical steps
 - [When AI makes the content, real conversations stand out](https://merrowin.com/blog/real-conversations-stand-out/)
 - [One episode in, a month of marketing out: how we use Offcuts](https://merrowin.com/blog/offcuts-month-of-marketing/)
@@ -71,4 +60,4 @@ Prices are guidelines, not fixed rates.
 
 ## Contact
 
-Book a free 20-minute chat through the form at https://merrowin.com/work-with-us/#contact. Pick a weekday and time and we confirm by email. We reply to every enquiry within two working days.
+Book a free 20-minute call through the form at https://merrowin.com/work-with-us/#contact. Pick a weekday and time and we confirm by email. We reply to every enquiry within two working days.

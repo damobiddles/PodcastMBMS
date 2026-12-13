@@ -1115,3 +1115,18 @@ html .footer-brand .brand img { height: 40px; }
 }
 html .photo-stack .download-box { margin-top: 0; }
 html #team .split { align-items: start; }
+
+/* ---------- Focused funnel (Dec 2026): foundations line, quiet check, proof cards ---------- */
+html .home-foundations { margin: 2.2em 0 0; max-width: 46em; color: var(--ink); }
+html .home-quiet-check { margin: 1em 0 0; font-size: .95rem; color: var(--muted); }
+html .home-quiet-check a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+html .proof-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 1.6em; }
+html .proof-card { display: flex; flex-direction: column; gap: .6em; padding: 32px 28px 28px; background: var(--white); border: var(--border-soft); border-radius: var(--radius); color: inherit; text-decoration: none; box-shadow: inset 0 3px 0 var(--accent); transition: transform .15s; }
+html .proof-card:hover { transform: translateY(-2px); }
+html .proof-card h3 { margin: 0; font-size: 1.35rem; }
+html .proof-card p { margin: 0; color: var(--muted); flex: 1; }
+html .proof-tag { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+@media (max-width: 760px) { html .proof-cards { grid-template-columns: 1fr; } }
+html .blog-jump { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 1.6em; font-weight: 600; }
+html .blog-jump a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+html .blog-section-title { margin: 0; }
