@@ -96,13 +96,11 @@
             <img loading="lazy" decoding="async" src="/images/cream-podcast-set.webp" srcset="/images/cream-podcast-set-600.webp 600w, /images/cream-podcast-set.webp 1200w" sizes="(max-width: 900px) 100vw, 520px" width="1200" height="1200" alt="A round table with two microphones, headphones and a small mixer, chairs pulled up and ready">
           </figure>
         </div>
-        <form class="contact-form" id="contact-form" method="POST" action="https://api.web3forms.com/submit">
-          <input type="hidden" name="access_key" value="95f29508-982a-4ad9-98e0-50430e1ecd37">
+        <form class="contact-form" id="contact-form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
           <input type="hidden" name="subject" value="New enquiry from the Contact page">
-          <input type="hidden" name="from_name" value="Merrowin website">
           <input type="hidden" name="page" value="Contact">
-          <input type="hidden" name="redirect" value="https://merrowin.com/thank-you/">
-          <p class="hp-field" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1"></label></p>
+          <p class="hp-field" aria-hidden="true"><label>Leave this empty<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <label>Name<input type="text" name="name" required autocomplete="name"></label>
           <label>Email<input type="email" name="email" required autocomplete="email"></label>
           <label>Company (optional)<input type="text" name="company" autocomplete="organization"></label>

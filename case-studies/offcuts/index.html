@@ -175,13 +175,11 @@
           <p>You’ll work directly with the people doing the work, and we reply within two working days.</p>
           <p class="ag-links"><a class="text-link" href="/case-studies/">More of our work</a> &middot; <a class="text-link" href="/how-it-works/#prices">Services and prices</a></p>
         </div>
-        <form class="contact-form" id="contact-form" method="POST" action="https://api.web3forms.com/submit">
-          <input type="hidden" name="access_key" value="95f29508-982a-4ad9-98e0-50430e1ecd37">
+        <form class="contact-form" id="contact-form" name="offcuts-enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="offcuts-enquiry">
           <input type="hidden" name="subject" value="New enquiry from the Offcuts page">
-          <input type="hidden" name="from_name" value="Merrowin website">
           <input type="hidden" name="page" value="Offcuts and Posting Desk">
-          <input type="hidden" name="redirect" value="https://merrowin.com/thank-you/">
-          <p class="hp-field" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1"></label></p>
+          <p class="hp-field" aria-hidden="true"><label>Leave this empty<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <label>Name<input type="text" name="name" required autocomplete="name"></label>
           <label>Email<input type="email" name="email" required autocomplete="email"></label>
           <label>Company (optional)<input type="text" name="company" autocomplete="organization"></label>
