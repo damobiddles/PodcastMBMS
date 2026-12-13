@@ -34,13 +34,17 @@ Prices are guidelines, not fixed rates.
 - [How it works](https://merrowin.com/how-it-works/): create, publish and get found in detail, the three packages and FAQ
 - [About](https://merrowin.com/about/): who we are and how we work
 - [Contact](https://merrowin.com/work-with-us/): book a free 20-minute call
-- [Blog](https://merrowin.com/blog/): behind the scenes and practical advice
+- [Blog](https://merrowin.com/blog/): practical marketing advice for B2B and professional services firms, our work, and podcast advice
 - [Media kit](https://merrowin.com/media-kit/): logos, colours, fonts and company descriptions
 - [Privacy notice](https://merrowin.com/privacy/)
 - [Website terms of use](https://merrowin.com/terms/)
 
 ## Blog posts
 
+- [B2B content marketing for professional services: start with your experts](https://merrowin.com/blog/b2b-content-marketing-from-expert-conversations/): what B2B content marketing is, why your experts’ own words work best, and a monthly plan that takes about three hours of their time
+- [SEO for professional services firms: the basics that still win in AI search](https://merrowin.com/blog/seo-for-professional-services-firms/): plain-English SEO for B2B and professional services firms, and how AI search changes the emphasis
+- [How to turn one expert interview into a month of B2B content](https://merrowin.com/blog/turn-one-interview-into-a-month-of-content/): a practical plan for turning one recorded conversation into an article, FAQs, LinkedIn posts, short videos and a newsletter
+- [When should a B2B firm rebrand or rebuild its website?](https://merrowin.com/blog/when-to-rebrand-or-rebuild-your-website/): the signs it’s time, refresh vs rebrand vs rebuild, and a UK checklist so you don’t lose search traffic
 - [The Dokkcast: how we make an evidence-led health podcast for Udokk](https://merrowin.com/blog/the-dokkcast-case-study/): client work. We record, edit and publish the show and make its clips and articles; 18 episodes by December 2026
 - [Arco Cyber: the marketing our team led in-house, before Sophos bought the business](https://merrowin.com/blog/arco-cyber-in-house-marketing/): past in-house work (not client work): articles, a podcast, a HubSpot website and CRM; Sophos acquired Arco Cyber in February 2026
 - [How to get found when people ask AI, not just Google](https://merrowin.com/blog/get-found-by-ai-assistants/): how ChatGPT, Perplexity and Google’s AI answers find and cite businesses, and seven practical steps
