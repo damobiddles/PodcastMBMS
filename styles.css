@@ -1130,3 +1130,7 @@ html .proof-tag { font-size: .72rem; font-weight: 600; letter-spacing: .14em; te
 html .blog-jump { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 1.6em; font-weight: 600; }
 html .blog-jump a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); }
 html .blog-section-title { margin: 0; }
+
+/* Service pages (Dec 2026): left-align the intro button and space the package note */
+html .page-intro .hero-actions { justify-content: flex-start; margin-top: 28px; }
+.service-note { margin-top: 28px; }

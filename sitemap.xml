@@ -2,11 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://merrowin.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://merrowin.com/services/content-marketing/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://merrowin.com/services/seo-and-ai-visibility/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://merrowin.com/services/branding-and-websites/</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://merrowin.com/blog/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://merrowin.com/blog/the-dokkcast-case-study/</loc>
@@ -34,7 +46,7 @@
   </url>
   <url>
     <loc>https://merrowin.com/blog/how-much-does-a-podcast-cost/</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://merrowin.com/blog/b2b-podcast-pipeline/</loc>
@@ -82,11 +94,11 @@
   </url>
   <url>
     <loc>https://merrowin.com/how-it-works/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://merrowin.com/media-kit/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://merrowin.com/blog/full-podcast-package/</loc>
@@ -94,11 +106,11 @@
   </url>
   <url>
     <loc>https://merrowin.com/about/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://merrowin.com/work-with-us/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://merrowin.com/blog/keep-your-podcast-youtube-channel-safe/</loc>
@@ -114,10 +126,10 @@
   </url>
   <url>
     <loc>https://merrowin.com/podcast-check/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://merrowin.com/ai-check/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
 </urlset>

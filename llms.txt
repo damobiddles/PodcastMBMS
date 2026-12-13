@@ -1,6 +1,6 @@
 # Merrowin
 
-> Merrowin is a marketing company near Marlow, Buckinghamshire, UK. We're efficient because we blend more than 15 years of human marketing experience with AI, which we use as a tool to stay current with trends and technology; people keep the work authentic. We create content (written, design, branding, websites, and podcasts and video), publish it everywhere our clients' audiences are, and make sure people and AI assistants can find them. We work with B2B and professional services firms. Our flagship is a monthly content engine: one conversation with the client's experts each month, turned into a podcast or video, articles, clips and posts for every platform, set up to be found in search and by AI assistants. The only advertising we run is on LinkedIn.
+> Merrowin is a UK marketing company for B2B and professional services firms, based near Marlow, Buckinghamshire. We're efficient because we blend more than 15 years of human marketing experience with AI, which we use as a tool to stay current with trends and technology; people keep the work authentic. We create content (written, design, branding, websites, and podcasts and video), publish it everywhere our clients' audiences are, and make sure people and AI assistants can find them. We work with B2B and professional services firms. Our flagship is a monthly content engine: one conversation with the client's experts each month, turned into a podcast or video, articles, clips and posts for every platform, set up to be found in search and by AI assistants. The only advertising we run is on LinkedIn.
 
 We work in three steps, and clients can use all three or just the one they need:
 
@@ -27,9 +27,12 @@ Prices are guidelines, not fixed rates.
 
 ## Pages
 
-- [Home](https://merrowin.com/): a marketing company blending human experience with AI as a tool; the three steps and the brands the team has worked with
+- [Home](https://merrowin.com/): a UK marketing company for B2B and professional services, blending human experience with AI as a tool; the three steps and the brands the team has worked with
+- [Content marketing](https://merrowin.com/services/content-marketing/): one expert conversation a month, turned into video, articles, clips and posts
+- [SEO and AI visibility](https://merrowin.com/services/seo-and-ai-visibility/): audit, optimise and measure how search engines and AI assistants find and cite a business
+- [Branding and websites](https://merrowin.com/services/branding-and-websites/): brand refreshes, rebrands and website design and build
 - [How it works](https://merrowin.com/how-it-works/): create, publish and get found in detail, the three packages and FAQ
-- [About](https://merrowin.com/about/): a marketing company near Marlow and how we work
+- [About](https://merrowin.com/about/): who we are and how we work
 - [Contact](https://merrowin.com/work-with-us/): book a free 20-minute call
 - [Blog](https://merrowin.com/blog/): behind the scenes and practical advice
 - [Media kit](https://merrowin.com/media-kit/): logos, colours, fonts and company descriptions
@@ -52,6 +55,7 @@ Prices are guidelines, not fixed rates.
 - [Video podcast or audio podcast: which does your business need?](https://merrowin.com/blog/video-or-audio-podcast/)
 - [How much does it cost to make a podcast? Marlow, the Thames Valley and London](https://merrowin.com/blog/how-much-does-a-podcast-cost/)
 - [How B2B companies turn a podcast into a pipeline of content and leads](https://merrowin.com/blog/b2b-podcast-pipeline/)
+- [Keep your podcast’s YouTube channel safe from scams](https://merrowin.com/blog/keep-your-podcast-youtube-channel-safe/): how a fake Amazon Music x YouTube deal steals creators’ Google logins, the red flags and six steps to stay safe
 - [Your YouTube podcast is full of clips you're not using](https://merrowin.com/blog/your-youtube-podcast-is-full-of-clips/)
 - [Does Your Business Really Need a Podcast?](https://merrowin.com/blog/does-your-business-really-need-a-podcast/)
 - [Riverside vs Descript: which should you use for your podcast?](https://merrowin.com/blog/riverside-vs-descript/)
@@ -59,5 +63,8 @@ Prices are guidelines, not fixed rates.
 - [A podcast on the mats: good stories, good sound and a little improvisation](https://merrowin.com/blog/a-podcast-on-the-mats/)
 
 ## Contact
+
+LinkedIn: https://www.linkedin.com/company/merrowin
+
 
 Book a free 20-minute call through the form at https://merrowin.com/work-with-us/#contact. Pick a weekday and time and we confirm by email. We reply to every enquiry within two working days.
