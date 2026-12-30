@@ -1084,3 +1084,9 @@ html :is(.step-card, .post-card, .home-package, .proof-card):hover { transform: 
 @media (max-width: 520px) { .chart-wide-labels .bars li { grid-template-columns: 1fr 4.2em; } }
 /* Home: one featured proof card across the full row */
 html .proof-card-feature { grid-column: 1 / -1; }
+/* Case-study headline numbers: two by two so big figures never crowd their tile */
+.stat-tiles-2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 1.8em 0; }
+.stat-tiles-2x2 .stat-tile { padding: 20px 22px 22px; }
+.stat-tiles-2x2 .stat-num { font-size: clamp(1.8rem, 5vw, 2.3rem); white-space: nowrap; }
+.stat-tiles-2x2 .stat-text { margin-top: 8px !important; font-size: .95rem; }
+@media (max-width: 480px) { .stat-tiles-2x2 { grid-template-columns: 1fr; gap: 12px; } }
