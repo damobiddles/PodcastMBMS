@@ -1074,3 +1074,13 @@ html :is(.step-card, .post-card, .home-package, .proof-card):hover { transform: 
 .flow-outputs { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 .flow-outputs li { margin: 0; padding: 12px 14px; background: var(--label); border: var(--border-soft); border-radius: var(--radius); }
 .flow-outputs span { display: block; font-size: .85rem; color: var(--muted); line-height: 1.45; }
+
+/* Side-by-side figures in posts (case studies): two images or a clip and a cover */
+.post-figure-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 1.8em 0; align-items: start; }
+.post-figure-row .post-figure { margin: 0; }
+.post-figure-row video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius); background: var(--dark); }
+@media (max-width: 420px) { .post-figure-row { gap: 10px; } }
+.chart-wide-labels .bars li { grid-template-columns: 11.5em 1fr 4.2em; }
+@media (max-width: 520px) { .chart-wide-labels .bars li { grid-template-columns: 1fr 4.2em; } }
+/* Home: one featured proof card across the full row */
+html .proof-card-feature { grid-column: 1 / -1; }
